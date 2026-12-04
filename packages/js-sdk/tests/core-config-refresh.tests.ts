@@ -396,6 +396,66 @@ describe('Core config refresh after a failed fetch', function () {
     }
   });
 
+  it('one-pending-timer: a refresh coming due during a retry wait does not start a second fetch', async function () {
+    // The refresh interval (150) is shorter than the second retry wait, so a
+    // refresh left pending would come due while the fetch is still retrying.
+    const refreshInterval = 150;
+    const t = setup([BASE, ...FAIL_FETCH], refreshInterval);
+    try {
+      const sizes: number[] = [];
+      const sample = () => sizes.push(t.tracker.pending.size);
+
+      await flush();
+      expect(t.tracker.delays).to.deep.equal([refreshInterval]);
+
+      // Re-enter fetchConfig (private) while the refresh timer is pending.
+      (t.core as any).fetchConfig();
+      await flush();
+      sample();
+      expect(t.tracker.delays, 'only the first retry wait').to.deep.equal([
+        RETRY_WAITS[0]
+      ]);
+
+      await stepToNextTimer(t); // attempt 2, now waiting 300
+      sample();
+      await stepToNextTimer(t); // attempt 3 fails, the fetch ends
+      sample();
+
+      expect(Math.max(...sizes)).to.be.at.most(1);
+      expect(
+        t.requests.map((request) => request.retryWaitsPending),
+        'no request starts while a retry wait is pending'
+      ).to.deep.equal([0, 0, 0, 0]);
+      expect(t.requests, '1 + 3 attempts, no second fetch').to.have.length(4);
+      expect(t.tracker.delays, 'a refresh is waiting at the end').to.deep.equal(
+        [refreshInterval]
+      );
+    } finally {
+      t.tracker.restore();
+    }
+  });
+
+  it('one-pending-timer: two overlapping fetches leave one refresh timer', async function () {
+    const t = setup([BASE, BASE]);
+    try {
+      // The constructor's fetch is still in flight, so this run overlaps it.
+      (t.core as any).fetchConfig();
+      await flush();
+
+      expect(t.requests, 'both fetches ran').to.have.length(2);
+      expect(
+        t.requests.map((request) => request.retryWaitsPending),
+        'no request starts while a retry wait is pending'
+      ).to.deep.equal([0, 0]);
+      expect(t.tracker.pending.size, 'one timer is pending').to.equal(1);
+      expect(t.tracker.delays, 'it is the refresh').to.deep.equal([
+        REFRESH_INTERVAL
+      ]);
+    } finally {
+      t.tracker.restore();
+    }
+  });
+
   it('short-blip-no-rejection: two failed attempts then a success in one fetch do not reject onReady', async function () {
     const t = setup(['fail', 'fail', BASE]);
     try {
