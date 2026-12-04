@@ -270,6 +270,30 @@ describe('ApiManager getConfig retry tests', function () {
       }
     }
   });
+
+  it('retries a rejection with a string status and no network marker', async function () {
+    // Stubbed: real fetch only sets a string status together with the marker.
+    const logger = makeSpyLogger();
+    const apiManager = new am(makeConfig(), {loggerManager: logger});
+    let attempts = 0;
+    apiManager.request = async () => {
+      attempts++;
+      if (attempts < 2) {
+        throw Object.assign(new Error('read ECONNRESET'), {
+          status: 'ECONNRESET'
+        });
+      }
+      return {data: CONFIG_BODY} as any;
+    };
+
+    const result = await apiManager.getConfig();
+
+    expect(result).to.deep.equal(CONFIG_BODY);
+    expect(attempts).to.equal(2);
+    expect(
+      logger.calls.filter((call) => call.method === 'warn')
+    ).to.have.lengthOf(1);
+  });
 });
 
 /**
