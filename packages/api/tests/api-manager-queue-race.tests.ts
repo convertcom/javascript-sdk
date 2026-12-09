@@ -17,7 +17,12 @@ const host = 'http://localhost';
 const port = 8094;
 
 type Plan = {status?: number; delayMs?: number};
-type Seen = {index: number; at: number; rows: string[]};
+type Seen = {
+  index: number;
+  at: number;
+  rows: string[];
+  visitors: Array<any>;
+};
 type Released = {args: Record<string, any>; err: any; at: number};
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -98,7 +103,8 @@ describe('ApiManager queue race', function () {
           const seen: Seen = {
             index,
             at: Date.now(),
-            rows: rowsOf(body.visitors)
+            rows: rowsOf(body.visitors),
+            visitors: body.visitors
           };
           requests.push(seen);
           inflight++;
@@ -278,5 +284,79 @@ describe('ApiManager queue race', function () {
       {visitorId: 'v2', events: [ev('B')]},
       {visitorId: 'v3', events: [ev('E')]}
     ]);
+  });
+
+  it('CAP-4 [merge-back-order-and-segments] a failed release is restored ahead of late events, keeping the taken segments', async function () {
+    this.timeout(6000);
+    const interval = 300;
+    build(10, interval);
+    planFor = (index) => (index === 0 ? {status: 500, delayMs: 100} : {});
+    const first = {browser: 'CH'} as const;
+    const second = {browser: 'FF'} as const;
+
+    apiManager.enqueue('v1', ev('A'), first);
+    const release = apiManager.releaseQueue();
+    apiManager.enqueue('v2', ev('B'));
+    apiManager.enqueue('v1', ev('C'), second);
+    await release;
+
+    expect(released, 'failure event').to.have.length(1);
+    await waitFor(() => requests.length >= 2, interval + 500);
+    expect(requests, 'retry request').to.have.length.at.least(2);
+    // Raw and unsorted: the order of visitors and events is the contract.
+    expect(requests[1].visitors).to.deep.equal([
+      {visitorId: 'v1', events: [ev('A'), ev('C')], segments: first},
+      {visitorId: 'v2', events: [ev('B')]}
+    ]);
+  });
+
+  it('CAP-4 [merge-back-length-reaches-batch-size] the restored count includes late events, so the next enqueue hits the batch size', async function () {
+    this.timeout(6000);
+    build(3, 5000);
+    planFor = (index) => (index === 0 ? {status: 500, delayMs: 100} : {});
+
+    apiManager.enqueue('v1', ev('A'));
+    const release = apiManager.releaseQueue();
+    apiManager.enqueue('v2', ev('B'));
+    await release;
+    expect(released, 'failure event').to.have.length(1);
+    expect(requests, 'no retry yet').to.have.length(1);
+
+    const failedAt = Date.now();
+    apiManager.enqueue('v3', ev('C'));
+    await waitFor(() => released.length >= 2, 1000);
+
+    expect(released, 'size release event').to.have.length(2);
+    expect(released[1].args.reason).to.equal('size');
+    expect(released[1].at - failedAt).to.be.below(1000);
+    expect(rowsOf(released[1].args.visitors).sort()).to.deep.equal([
+      'v1:A',
+      'v2:B',
+      'v3:C'
+    ]);
+  });
+
+  it('CAP-4 [stop-after-failure-clears-every-timer] stopQueue from the failure listener leaves no timer armed by a late enqueue', async function () {
+    this.timeout(6000);
+    const interval = 300;
+    build(10, interval);
+    planFor = (index) => (index === 0 ? {status: 500, delayMs: 100} : {});
+    let stopped = 0;
+    eventManager.on(SystemEvents.API_QUEUE_RELEASED, (args, err) => {
+      if (err) {
+        stopped++;
+        apiManager.stopQueue();
+      }
+    });
+
+    apiManager.enqueue('v1', ev('A'));
+    const release = apiManager.releaseQueue();
+    // The queue was reset, so this enqueue arms a timer of its own.
+    apiManager.enqueue('v2', ev('B'));
+    await release;
+
+    expect(stopped, 'failure listener ran').to.equal(1);
+    await sleep(3 * interval);
+    expect(requests, 'no request after stopQueue').to.have.length(1);
   });
 });
