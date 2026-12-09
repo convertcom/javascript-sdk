@@ -147,7 +147,7 @@ describe('ApiManager queue race', function () {
     const all = () => requests.flatMap((r) => r.rows);
     await waitFor(() => all().length >= 3, 2 * interval);
     await sleep(100);
-    expect(all().sort()).to.deep.equal(['v1:A', 'v1:C', 'v2:B']);
+    expect(all().sort((a, b) => a.localeCompare(b))).to.deep.equal(['v1:A', 'v1:C', 'v2:B']);
   });
 
   it('CAP-1 [sendBeacon] event enqueued between releaseQueue and its settle reaches the track endpoint', async function () {
@@ -173,7 +173,7 @@ describe('ApiManager queue race', function () {
         .flatMap((beacon) => rowsOf(JSON.parse(beacon.body).visitors));
     await waitFor(() => all().length >= 3, 2 * interval);
     await sleep(100);
-    expect(all().sort()).to.deep.equal(['v1:A', 'v1:C', 'v2:B']);
+    expect(all().sort((a, b) => a.localeCompare(b))).to.deep.equal(['v1:A', 'v1:C', 'v2:B']);
     expect(requests).to.have.length(0);
   });
 
@@ -192,7 +192,7 @@ describe('ApiManager queue race', function () {
     await waitFor(() => released.length >= 2, 2000);
     await sleep(200);
     expect(requests).to.have.length(2);
-    expect(requests.flatMap((r) => r.rows).sort()).to.deep.equal([
+    expect(requests.flatMap((r) => r.rows).sort((a, b) => a.localeCompare(b))).to.deep.equal([
       'v1:A',
       'v1:D',
       'v2:B',
@@ -241,14 +241,14 @@ describe('ApiManager queue race', function () {
     await waitFor(() => requests.length >= 2, interval + 500);
     expect(requests, 'retry request').to.have.length.at.least(2);
     expect(requests[0].rows).to.deep.equal(['v1:A']);
-    expect([...requests[1].rows].sort()).to.deep.equal(['v1:A', 'v2:B']);
+    expect([...requests[1].rows].sort((a, b) => a.localeCompare(b))).to.deep.equal(['v1:A', 'v2:B']);
 
     await waitFor(() => released.some((r) => !r.err), 2000);
     const accepted = () =>
       requests.filter((r) => r.index > 0).flatMap((r) => r.rows);
     await waitFor(() => accepted().includes('v3:C'), 2 * interval + 200);
     await sleep(150);
-    expect(accepted().sort()).to.deep.equal(['v1:A', 'v2:B', 'v3:C']);
+    expect(accepted().sort((a, b) => a.localeCompare(b))).to.deep.equal(['v1:A', 'v2:B', 'v3:C']);
   });
 
   it('CAP-5 [reason] [result] [visitors-excludes-late-event] the release event reports the taken items only', async function () {
@@ -269,7 +269,7 @@ describe('ApiManager queue race', function () {
     expect(first, 'test-reason event').to.not.equal(undefined);
     expect(size, 'size event').to.not.equal(undefined);
 
-    expect(Object.keys(first.args).sort()).to.deep.equal([
+    expect(Object.keys(first.args).sort((a, b) => a.localeCompare(b))).to.deep.equal([
       'reason',
       'result',
       'visitors'
@@ -329,7 +329,7 @@ describe('ApiManager queue race', function () {
     expect(released, 'size release event').to.have.length(2);
     expect(released[1].args.reason).to.equal('size');
     expect(released[1].at - failedAt).to.be.below(1000);
-    expect(rowsOf(released[1].args.visitors).sort()).to.deep.equal([
+    expect(rowsOf(released[1].args.visitors).sort((a, b) => a.localeCompare(b))).to.deep.equal([
       'v1:A',
       'v2:B',
       'v3:C'
