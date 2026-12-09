@@ -16,13 +16,7 @@ import {objectNotEmpty} from './object-utils';
 const CONVERT_AGENT_USER_AGENT = 'ConvertAgent/1.0';
 
 export type HttpMethod =
-  | 'GET'
-  | 'DELETE'
-  | 'HEAD'
-  | 'OPTIONS'
-  | 'POST'
-  | 'PUT'
-  | 'PATCH';
+  'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH';
 
 export type HttpResponseType = 'json' | 'arraybuffer' | 'text';
 
@@ -159,9 +153,13 @@ const determineRuntime = (): RuntimeResult => {
   // if node.js builtins are available, we're on nodejs
   try {
     // Gracefully attempt to NodeJS builtins, to prevent throwing exceptions in browsers
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const url = require('url') as typeof import('url');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const http = require('http') as typeof import('http');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const https = require('https') as typeof import('https');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const queryString = require('querystring') as typeof import('querystring');
     return {runtime: 'old-nodejs', url, http, https, queryString};
   } catch (err) {
