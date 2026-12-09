@@ -230,9 +230,19 @@ export class ApiManager implements ApiManagerInterface {
       reason: reason || ''
     });
     this.stopQueue();
-    const payload: TrackingEvent = this._trackingEvent;
-    payload.visitors = this._requestsQueue.items.slice();
-    payload.source = this._trackingSource;
+    // Take the items so events enqueued while the request is in flight
+    // land in a fresh queue instead of being sent or dropped with this copy.
+    const items = this._requestsQueue.items;
+    const length = this._requestsQueue.length;
+    const payload: TrackingEvent = {
+      enrichData: this._trackingEvent.enrichData,
+      accountId: this._trackingEvent.accountId,
+      projectId: this._trackingEvent.projectId,
+      visitors: items,
+      source: this._trackingSource
+    } as TrackingEvent;
+    const body = this._mapper(payload);
+    this._requestsQueue.reset();
     return this.request(
       'post',
       {
@@ -242,28 +252,52 @@ export class ApiManager implements ApiManagerInterface {
         ),
         route: `/track/${this._sdkKey}`
       },
-      this._mapper(payload)
-    )
-      .then((result) => {
-        this._requestsQueue.reset();
+      body
+    ).then(
+      (result) => {
         this._eventManager?.fire?.(SystemEvents.API_QUEUE_RELEASED, {
           reason: reason,
           result: result,
-          visitors: payload.visitors
+          visitors: items
         });
-      })
-      .catch((error) => {
+      },
+      (error) => {
         // TODO: set an exponential backoff
+        this._restoreItems(items, length);
+        this.stopQueue();
+        this.startQueue();
         this._loggerManager?.error?.('ApiManager.releaseQueue()', {
           error: error.message
         });
-        this.startQueue();
         this._eventManager?.fire?.(
           SystemEvents.API_QUEUE_RELEASED,
           {reason: reason},
           error
         );
-      });
+      }
+    );
+  }
+
+  /**
+   * Put the items of a failed release back ahead of events enqueued since.
+   * A visitor in both keeps its earlier events first and its earlier segments.
+   * @param {Visitor[]} items
+   * @param {number} length
+   */
+  private _restoreItems(items: Visitor[], length: number): void {
+    const queue = this._requestsQueue;
+    for (const late of queue.items) {
+      const earlier = items.find((item) => item.visitorId === late.visitorId);
+      if (earlier) {
+        earlier.events.push(...late.events);
+        if (!earlier.segments && late.segments)
+          earlier.segments = late.segments;
+      } else {
+        items.push(late);
+      }
+    }
+    queue.items = items;
+    queue.length += length;
   }
 
   /**
