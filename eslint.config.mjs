@@ -14,6 +14,8 @@ const compat = new FlatCompat({
 });
 
 export default [
+  // Generated from the Serving spec, so lint must not reformat it.
+  {ignores: ['packages/types/src/config/**']},
   {
     files: ['**/*.ts', '**/*.tsx'],
     ignores: ['.yarn', '.vscode', '.github', 'node_modules']
