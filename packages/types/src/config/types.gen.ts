@@ -4,20 +4,20 @@
  * Base Audience object
  */
 export type ConfigAudience = {
-    /**
-     * Audience ID
-     */
-    id?: string;
-    /**
-     * Audience unique key
-     */
-    key?: string;
-    /**
-     * Audience Name
-     */
-    name?: string;
-    type?: ConfigAudienceTypes;
-    rules?: ((RuleObjectAudience) | null);
+  /**
+   * Audience ID
+   */
+  id?: string;
+  /**
+   * Audience unique key
+   */
+  key?: string;
+  /**
+   * Audience Name
+   */
+  name?: string;
+  type?: ConfigAudienceTypes;
+  rules?: RuleObjectAudience | null;
 };
 
 /**
@@ -27,56 +27,56 @@ export type ConfigAudience = {
  *
  */
 export enum ConfigAudienceTypes {
-    PERMANENT = 'permanent',
-    TRANSIENT = 'transient'
+  PERMANENT = 'permanent',
+  TRANSIENT = 'transient'
 }
 
 export type PageNumber = {
-    /**
-     * The page number for paginated results. For example, if `results_per_page` is 30, `page: 2` will retrieve items 31-60.
-     * Defaults to 1 if not specified.
-     *
-     */
-    page?: number;
+  /**
+   * The page number for paginated results. For example, if `results_per_page` is 30, `page: 2` will retrieve items 31-60.
+   * Defaults to 1 if not specified.
+   *
+   */
+  page?: number;
 };
 
 export type Pagination = {
-    /**
-     * The current page number being displayed from the paginated set.
-     */
-    current_page?: number;
-    /**
-     * The total number of items available across all pages for the current filter criteria.
-     */
-    items_count?: number;
-    /**
-     * The number of items included in the current page of results (matches `results_per_page` from the request).
-     */
-    items_per_page?: number;
-    /**
-     * The total number of pages available for the current filter criteria and `results_per_page` setting.
-     */
-    pages_count?: number;
+  /**
+   * The current page number being displayed from the paginated set.
+   */
+  current_page?: number;
+  /**
+   * The total number of items available across all pages for the current filter criteria.
+   */
+  items_count?: number;
+  /**
+   * The number of items included in the current page of results (matches `results_per_page` from the request).
+   */
+  items_per_page?: number;
+  /**
+   * The total number of pages available for the current filter criteria and `results_per_page` setting.
+   */
+  pages_count?: number;
 };
 
 export type ResultsPerPage = {
-    /**
-     * Specifies the maximum number of items to return in a single page of results.
-     * Used for pagination. Default is 30, maximum is 50.
-     *
-     */
-    results_per_page?: (number) | null;
+  /**
+   * Specifies the maximum number of items to return in a single page of results.
+   * Used for pagination. Default is 30, maximum is 50.
+   *
+   */
+  results_per_page?: number | null;
 };
 
 export type SortDirection = {
-    /**
-     * The direction for sorting the list results, based on the `sort_by` field.
-     * - `asc`: Ascending order (e.g., A-Z, 1-10, oldest to newest).
-     * - `desc`: Descending order (e.g., Z-A, 10-1, newest to oldest).
-     * Defaults to `desc` (newest/highest first) if not specified.
-     *
-     */
-    sort_direction?: ('asc' | 'desc') | null;
+  /**
+   * The direction for sorting the list results, based on the `sort_by` field.
+   * - `asc`: Ascending order (e.g., A-Z, 1-10, oldest to newest).
+   * - `desc`: Descending order (e.g., Z-A, 10-1, newest to oldest).
+   * Defaults to `desc` (newest/highest first) if not specified.
+   *
+   */
+  sort_direction?: ('asc' | 'desc') | null;
 };
 
 /**
@@ -87,562 +87,648 @@ export type SortDirection = {
  *
  */
 export enum sort_direction {
-    ASC = 'asc',
-    DESC = 'desc'
+  ASC = 'asc',
+  DESC = 'desc'
 }
 
 export type OnlyCount = {
-    /**
-     * If set to `true` in a list request, the response will only contain the total count of matching items (`extra.pagination.items_count`)
-     * and will not include the actual item data. Useful for quickly getting totals without fetching full datasets.
-     *
-     */
-    onlyCount?: boolean;
+  /**
+   * If set to `true` in a list request, the response will only contain the total count of matching items (`extra.pagination.items_count`)
+   * and will not include the actual item data. Useful for quickly getting totals without fetching full datasets.
+   *
+   */
+  onlyCount?: boolean;
 };
 
 export type Extra = {
-    pagination?: Pagination;
+  pagination?: Pagination;
 };
 
 export type BaseRule = {
-    /**
-     * The specific attribute or condition to evaluate. Examples: 'url', 'cookie', 'browser_name', 'js_condition', 'page_tag_product_price'.
-     * The allowed `rule_type` values depend on whether the rule is for an Audience (which can use visitor and page content attributes if it's a 'segmentation' type) or a Location (typically URL or page tag based).
-     *
-     */
-    rule_type: string;
+  /**
+   * The specific attribute or condition to evaluate. Examples: 'url', 'cookie', 'browser_name', 'js_condition', 'page_tag_product_price'.
+   * The allowed `rule_type` values depend on whether the rule is for an Audience (which can use visitor and page content attributes if it's a 'segmentation' type) or a Location (typically URL or page tag based).
+   *
+   */
+  rule_type: string;
 };
 
 export type BaseRuleWithStringValue = BaseRule & {
-    /**
-     * The value used to match against 'rule_type' using 'matching'
-     */
-    value?: string;
+  /**
+   * The value used to match against 'rule_type' using 'matching'
+   */
+  value?: string;
 };
 
 export type BaseRuleWithJsCodeValue = BaseRule & {
-    /**
-     * The JS code that would be executed when rule is checked. The return value of this JS code is what is gonna be matched
-     *
-     * against **true**(or **false** if **matching.negated = true** is provided)
-     *
-     */
-    value?: string;
+  /**
+   * The JS code that would be executed when rule is checked. The return value of this JS code is what is gonna be matched
+   *
+   * against **true**(or **false** if **matching.negated = true** is provided)
+   *
+   */
+  value?: string;
 };
 
 export type BaseRuleWithBooleanValue = BaseRule & {
-    /**
-     * The value used to match against 'rule_type' using 'matching'
-     */
-    value?: boolean;
+  /**
+   * The value used to match against 'rule_type' using 'matching'
+   */
+  value?: boolean;
 };
 
 export type BaseRuleWithNumericValue = BaseRule & {
-    /**
-     * The value used to match against 'rule_type' using 'matching'
-     */
-    value?: number;
+  /**
+   * The value used to match against 'rule_type' using 'matching'
+   */
+  value?: number;
 };
 
 export type BaseRuleWithCountryCodeValue = BaseRule & {
-    /**
-     * The 2 letter ISO country code used for matching
-     */
-    value?: string;
+  /**
+   * The 2 letter ISO country code used for matching
+   */
+  value?: string;
 };
 
 export type BaseRuleWithLanguageCodeValue = BaseRule & {
-    /**
-     * The 2 letter ISO language code used for matching
-     */
-    value?: string;
+  /**
+   * The 2 letter ISO language code used for matching
+   */
+  value?: string;
 };
 
 export type BaseRuleWithGoalTriggeredValue = BaseRule & {
-    /**
-     * ID of the goal used for matching
-     */
-    value?: number;
+  /**
+   * ID of the goal used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithVisitorTypeValue = BaseRule & {
-    /**
-     * Type of the visitors
-     */
-    value?: 'new' | 'returning';
+  /**
+   * Type of the visitors
+   */
+  value?: 'new' | 'returning';
 };
 
 /**
  * Type of the visitors
  */
 export enum value {
-    NEW = 'new',
-    RETURNING = 'returning'
+  NEW = 'new',
+  RETURNING = 'returning'
 }
 
 export type BaseRuleWithExperienceBucketedValue = BaseRule & {
-    /**
-     * ID of the experience used for matching
-     */
-    value?: number;
+  /**
+   * ID of the experience used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithSegmentBucketedValue = BaseRule & {
-    /**
-     * ID of the segment used for matching
-     */
-    value?: number;
+  /**
+   * ID of the segment used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithDayOfWeekValue = BaseRule & {
-    /**
-     * Day of week used for matching
-     */
-    value?: number;
+  /**
+   * Day of week used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithHourOfDayValue = BaseRule & {
-    /**
-     * Hour of day used for matching
-     */
-    value?: number;
+  /**
+   * Hour of day used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithMinuteOfHourValue = BaseRule & {
-    /**
-     * Minute of hour used for matching
-     */
-    value?: number;
+  /**
+   * Minute of hour used for matching
+   */
+  value?: number;
 };
 
 export type BaseRuleWithBrowserNameValue = BaseRule & {
-    /**
-     * Browser name used for matching
-     */
-    value?: 'chrome' | 'microsoft_ie' | 'firefox' | 'microsoft_edge' | 'mozilla' | 'opera' | 'safari';
+  /**
+   * Browser name used for matching
+   */
+  value?:
+    | 'chrome'
+    | 'microsoft_ie'
+    | 'firefox'
+    | 'microsoft_edge'
+    | 'mozilla'
+    | 'opera'
+    | 'safari';
 };
 
 /**
  * Browser name used for matching
  */
 export enum value2 {
-    CHROME = 'chrome',
-    MICROSOFT_IE = 'microsoft_ie',
-    FIREFOX = 'firefox',
-    MICROSOFT_EDGE = 'microsoft_edge',
-    MOZILLA = 'mozilla',
-    OPERA = 'opera',
-    SAFARI = 'safari'
+  CHROME = 'chrome',
+  MICROSOFT_IE = 'microsoft_ie',
+  FIREFOX = 'firefox',
+  MICROSOFT_EDGE = 'microsoft_edge',
+  MOZILLA = 'mozilla',
+  OPERA = 'opera',
+  SAFARI = 'safari'
 }
 
 export type BaseRuleWithOsValue = BaseRule & {
-    /**
-     * Operating System name used for matching
-     */
-    value?: 'android' | 'iphone' | 'ipod' | 'ipad' | 'windows' | 'macos' | 'linux';
+  /**
+   * Operating System name used for matching
+   */
+  value?:
+    'android' | 'iphone' | 'ipod' | 'ipad' | 'windows' | 'macos' | 'linux';
 };
 
 /**
  * Operating System name used for matching
  */
 export enum value3 {
-    ANDROID = 'android',
-    IPHONE = 'iphone',
-    IPOD = 'ipod',
-    IPAD = 'ipad',
-    WINDOWS = 'windows',
-    MACOS = 'macos',
-    LINUX = 'linux'
+  ANDROID = 'android',
+  IPHONE = 'iphone',
+  IPOD = 'ipod',
+  IPAD = 'ipad',
+  WINDOWS = 'windows',
+  MACOS = 'macos',
+  LINUX = 'linux'
 }
 
 export type BaseRuleWithWeatherConditionValue = BaseRule & {
-    /**
-     * Weather Condition name used for matching. Full or partial condition.
-     *
-     * The weather provider used by Convert detects the following conditions:
-     * - Blizzard
-     * - Blowing snow
-     * - Cloudy
-     * - Fog
-     * - Freezing drizzle
-     * - Freezing fog
-     * - Heavy freezing drizzle
-     * - Heavy rain
-     * - Heavy rain at times
-     * - Light drizzle
-     * - Light freezing rain
-     * - Light rain
-     * - Mist
-     * - Moderate rain
-     * - Moderate rain at times
-     * - Overcast
-     * - Partly cloudy
-     *
-     */
-    value?: string;
+  /**
+   * Weather Condition name used for matching. Full or partial condition.
+   *
+   * The weather provider used by Convert detects the following conditions:
+   * - Blizzard
+   * - Blowing snow
+   * - Cloudy
+   * - Fog
+   * - Freezing drizzle
+   * - Freezing fog
+   * - Heavy freezing drizzle
+   * - Heavy rain
+   * - Heavy rain at times
+   * - Light drizzle
+   * - Light freezing rain
+   * - Light rain
+   * - Mist
+   * - Moderate rain
+   * - Moderate rain at times
+   * - Overcast
+   * - Partly cloudy
+   *
+   */
+  value?: string;
 };
 
 /**
  * Standardized weather condition strings used for targeting.
  */
 export enum WeatherConditions {
-    BLIZZARD = 'Blizzard',
-    BLOWING_SNOW = 'Blowing snow',
-    CLOUDY = 'Cloudy',
-    FOG = 'Fog',
-    FREEZING_DRIZZLE = 'Freezing drizzle',
-    FREEZING_FOG = 'Freezing fog',
-    HEAVY_FREEZING_DRIZZLE = 'Heavy freezing drizzle',
-    HEAVY_RAIN = 'Heavy rain',
-    HEAVY_RAIN_AT_TIMES = 'Heavy rain at times',
-    LIGHT_DRIZZLE = 'Light drizzle',
-    LIGHT_FREEZING_RAIN = 'Light freezing rain',
-    LIGHT_RAIN = 'Light rain',
-    MIST = 'Mist',
-    MODERATE_RAIN = 'Moderate rain',
-    MODERATE_RAIN_AT_TIMES = 'Moderate rain at times',
-    OVERCAST = 'Overcast',
-    PARTLY_CLOUDY = 'Partly cloudy',
-    PATCHY_FREEZING_DRIZZLE_POSSIBLE = 'Patchy freezing drizzle possible',
-    PATCHY_LIGHT_DRIZZLE = 'Patchy light drizzle',
-    PATCHY_LIGHT_RAIN = 'Patchy light rain',
-    PATCHY_RAIN_POSSIBLE = 'Patchy rain possible',
-    PATCHY_SLEET_POSSIBLE = 'Patchy sleet possible',
-    PATCHY_SNOW_POSSIBLE = 'Patchy snow possible',
-    SUNNY = 'Sunny',
-    THUNDERY_OUTBREAKS_POSSIBLE = 'Thundery outbreaks possible'
+  BLIZZARD = 'Blizzard',
+  BLOWING_SNOW = 'Blowing snow',
+  CLOUDY = 'Cloudy',
+  FOG = 'Fog',
+  FREEZING_DRIZZLE = 'Freezing drizzle',
+  FREEZING_FOG = 'Freezing fog',
+  HEAVY_FREEZING_DRIZZLE = 'Heavy freezing drizzle',
+  HEAVY_RAIN = 'Heavy rain',
+  HEAVY_RAIN_AT_TIMES = 'Heavy rain at times',
+  LIGHT_DRIZZLE = 'Light drizzle',
+  LIGHT_FREEZING_RAIN = 'Light freezing rain',
+  LIGHT_RAIN = 'Light rain',
+  MIST = 'Mist',
+  MODERATE_RAIN = 'Moderate rain',
+  MODERATE_RAIN_AT_TIMES = 'Moderate rain at times',
+  OVERCAST = 'Overcast',
+  PARTLY_CLOUDY = 'Partly cloudy',
+  PATCHY_FREEZING_DRIZZLE_POSSIBLE = 'Patchy freezing drizzle possible',
+  PATCHY_LIGHT_DRIZZLE = 'Patchy light drizzle',
+  PATCHY_LIGHT_RAIN = 'Patchy light rain',
+  PATCHY_RAIN_POSSIBLE = 'Patchy rain possible',
+  PATCHY_SLEET_POSSIBLE = 'Patchy sleet possible',
+  PATCHY_SNOW_POSSIBLE = 'Patchy snow possible',
+  SUNNY = 'Sunny',
+  THUNDERY_OUTBREAKS_POSSIBLE = 'Thundery outbreaks possible'
 }
 
 export type BaseMatch = {
-    /**
-     * If `true`, the logical result of the match is inverted.
-     * For example, if `match_type` is 'contains' and `value` is 'apple', `negated: true` means the rule matches if the attribute *does not* contain 'apple'.
-     *
-     */
-    negated?: boolean;
+  /**
+   * If `true`, the logical result of the match is inverted.
+   * For example, if `match_type` is 'contains' and `value` is 'apple', `negated: true` means the rule matches if the attribute *does not* contain 'apple'.
+   *
+   */
+  negated?: boolean;
 };
 
 export enum TextMatchRulesTypes {
-    URL = 'url',
-    URL_WITH_QUERY = 'url_with_query',
-    QUERY_STRING = 'query_string',
-    CAMPAIGN = 'campaign',
-    KEYWORD = 'keyword',
-    MEDIUM = 'medium',
-    SOURCE_NAME = 'source_name',
-    CITY = 'city',
-    REGION = 'region',
-    BROWSER_VERSION = 'browser_version',
-    USER_AGENT = 'user_agent',
-    PAGE_TAG_PAGE_TYPE = 'page_tag_page_type',
-    PAGE_TAG_CATEGORY_ID = 'page_tag_category_id',
-    PAGE_TAG_CATEGORY_NAME = 'page_tag_category_name',
-    PAGE_TAG_PRODUCT_SKU = 'page_tag_product_sku',
-    PAGE_TAG_PRODUCT_NAME = 'page_tag_product_name',
-    PAGE_TAG_CUSTOMER_ID = 'page_tag_customer_id',
-    PAGE_TAG_CUSTOM_1 = 'page_tag_custom_1',
-    PAGE_TAG_CUSTOM_2 = 'page_tag_custom_2',
-    PAGE_TAG_CUSTOM_3 = 'page_tag_custom_3',
-    PAGE_TAG_CUSTOM_4 = 'page_tag_custom_4',
-    VISITOR_ID = 'visitor_id'
+  URL = 'url',
+  URL_WITH_QUERY = 'url_with_query',
+  QUERY_STRING = 'query_string',
+  CAMPAIGN = 'campaign',
+  KEYWORD = 'keyword',
+  MEDIUM = 'medium',
+  SOURCE_NAME = 'source_name',
+  CITY = 'city',
+  REGION = 'region',
+  BROWSER_VERSION = 'browser_version',
+  USER_AGENT = 'user_agent',
+  PAGE_TAG_PAGE_TYPE = 'page_tag_page_type',
+  PAGE_TAG_CATEGORY_ID = 'page_tag_category_id',
+  PAGE_TAG_CATEGORY_NAME = 'page_tag_category_name',
+  PAGE_TAG_PRODUCT_SKU = 'page_tag_product_sku',
+  PAGE_TAG_PRODUCT_NAME = 'page_tag_product_name',
+  PAGE_TAG_CUSTOMER_ID = 'page_tag_customer_id',
+  PAGE_TAG_CUSTOM_1 = 'page_tag_custom_1',
+  PAGE_TAG_CUSTOM_2 = 'page_tag_custom_2',
+  PAGE_TAG_CUSTOM_3 = 'page_tag_custom_3',
+  PAGE_TAG_CUSTOM_4 = 'page_tag_custom_4',
+  VISITOR_ID = 'visitor_id'
 }
 
 export enum NumericMatchRulesTypes {
-    AVG_TIME_PAGE = 'avg_time_page',
-    DAYS_SINCE_LAST_VISIT = 'days_since_last_visit',
-    PAGES_VISITED_COUNT = 'pages_visited_count',
-    VISIT_DURATION = 'visit_duration',
-    VISITS_COUNT = 'visits_count',
-    PAGE_TAG_PRODUCT_PRICE = 'page_tag_product_price'
+  AVG_TIME_PAGE = 'avg_time_page',
+  DAYS_SINCE_LAST_VISIT = 'days_since_last_visit',
+  PAGES_VISITED_COUNT = 'pages_visited_count',
+  VISIT_DURATION = 'visit_duration',
+  VISITS_COUNT = 'visits_count',
+  PAGE_TAG_PRODUCT_PRICE = 'page_tag_product_price'
 }
 
 export enum BoolMatchRulesTypes {
-    BUCKETED_INTO_EXPERIENCE = 'bucketed_into_experience',
-    IS_DESKTOP = 'is_desktop',
-    IS_MOBILE = 'is_mobile',
-    IS_TABLET = 'is_tablet'
+  BUCKETED_INTO_EXPERIENCE = 'bucketed_into_experience',
+  IS_DESKTOP = 'is_desktop',
+  IS_MOBILE = 'is_mobile',
+  IS_TABLET = 'is_tablet'
 }
 
 export enum GenericTextKeyValueMatchRulesTypes {
-    GENERIC_TEXT_KEY_VALUE = 'generic_text_key_value'
+  GENERIC_TEXT_KEY_VALUE = 'generic_text_key_value'
 }
 
 export enum GenericNumericKeyValueMatchRulesTypes {
-    GENERIC_NUMERIC_KEY_VALUE = 'generic_numeric_key_value'
+  GENERIC_NUMERIC_KEY_VALUE = 'generic_numeric_key_value'
 }
 
 export enum GenericBoolKeyValueMatchRulesTypes {
-    GENERIC_BOOL_KEY_VALUE = 'generic_bool_key_value'
+  GENERIC_BOOL_KEY_VALUE = 'generic_bool_key_value'
 }
 
 export enum VisitorDataExistsMatchRulesTypes {
-    VISITOR_DATA_EXISTS = 'visitor_data_exists'
+  VISITOR_DATA_EXISTS = 'visitor_data_exists'
 }
 
 export enum JsConditionMatchRulesTypes {
-    JS_CONDITION = 'js_condition'
+  JS_CONDITION = 'js_condition'
 }
 
-export type KeyValueMatchRulesTypes = GenericTextKeyValueMatchRulesTypes & GenericNumericKeyValueMatchRulesTypes & GenericBoolKeyValueMatchRulesTypes;
+export type KeyValueMatchRulesTypes = GenericTextKeyValueMatchRulesTypes &
+  GenericNumericKeyValueMatchRulesTypes &
+  GenericBoolKeyValueMatchRulesTypes;
 
 export enum CookieMatchRulesTypes {
-    COOKIE = 'cookie'
+  COOKIE = 'cookie'
 }
 
 export enum CountryMatchRulesTypes {
-    COUNTRY = 'country'
+  COUNTRY = 'country'
 }
 
 export enum VisitorTypeMatchRulesTypes {
-    VISITOR_TYPE = 'visitor_type'
+  VISITOR_TYPE = 'visitor_type'
 }
 
 export enum LanguageMatchRulesTypes {
-    LANGUAGE = 'language'
+  LANGUAGE = 'language'
 }
 
 export enum GoalTriggeredMatchRulesTypes {
-    GOAL_TRIGGERED = 'goal_triggered'
+  GOAL_TRIGGERED = 'goal_triggered'
 }
 
 export enum SegmentBucketedMatchRulesTypes {
-    BUCKETED_INTO_SEGMENT = 'bucketed_into_segment'
+  BUCKETED_INTO_SEGMENT = 'bucketed_into_segment'
 }
 
 export enum DayOfWeekMatchRulesTypes {
-    LOCAL_TIME_DAY_OF_WEEK = 'local_time_day_of_week',
-    PROJECT_TIME_DAY_OF_WEEK = 'project_time_day_of_week'
+  LOCAL_TIME_DAY_OF_WEEK = 'local_time_day_of_week',
+  PROJECT_TIME_DAY_OF_WEEK = 'project_time_day_of_week'
 }
 
 export enum HourOfDayMatchRulesTypes {
-    LOCAL_TIME_HOUR_OF_DAY = 'local_time_hour_of_day',
-    PROJECT_TIME_HOUR_OF_DAY = 'project_time_hour_of_day'
+  LOCAL_TIME_HOUR_OF_DAY = 'local_time_hour_of_day',
+  PROJECT_TIME_HOUR_OF_DAY = 'project_time_hour_of_day'
 }
 
 export enum MinuteOfHourMatchRulesTypes {
-    LOCAL_TIME_MINUTE_OF_HOUR = 'local_time_minute_of_hour',
-    PROJECT_TIME_MINUTE_OF_HOUR = 'project_time_minute_of_hour'
+  LOCAL_TIME_MINUTE_OF_HOUR = 'local_time_minute_of_hour',
+  PROJECT_TIME_MINUTE_OF_HOUR = 'project_time_minute_of_hour'
 }
 
 export enum BrowserNameMatchRulesTypes {
-    BROWSER_NAME = 'browser_name'
+  BROWSER_NAME = 'browser_name'
 }
 
 export enum OsMatchRulesTypes {
-    OS = 'os'
+  OS = 'os'
 }
 
 export enum WeatherConditionMatchRulesTypes {
-    WEATHER_CONDITION = 'weather_condition'
+  WEATHER_CONDITION = 'weather_condition'
 }
 
-export type RulesTypes = TextMatchRulesTypes & NumericMatchRulesTypes & BoolMatchRulesTypes & KeyValueMatchRulesTypes & VisitorDataExistsMatchRulesTypes & CookieMatchRulesTypes & CountryMatchRulesTypes & VisitorTypeMatchRulesTypes & LanguageMatchRulesTypes & GoalTriggeredMatchRulesTypes & SegmentBucketedMatchRulesTypes & DayOfWeekMatchRulesTypes & HourOfDayMatchRulesTypes & MinuteOfHourMatchRulesTypes & BrowserNameMatchRulesTypes & OsMatchRulesTypes & WeatherConditionMatchRulesTypes;
+export type RulesTypes = TextMatchRulesTypes &
+  NumericMatchRulesTypes &
+  BoolMatchRulesTypes &
+  KeyValueMatchRulesTypes &
+  VisitorDataExistsMatchRulesTypes &
+  CookieMatchRulesTypes &
+  CountryMatchRulesTypes &
+  VisitorTypeMatchRulesTypes &
+  LanguageMatchRulesTypes &
+  GoalTriggeredMatchRulesTypes &
+  SegmentBucketedMatchRulesTypes &
+  DayOfWeekMatchRulesTypes &
+  HourOfDayMatchRulesTypes &
+  MinuteOfHourMatchRulesTypes &
+  BrowserNameMatchRulesTypes &
+  OsMatchRulesTypes &
+  WeatherConditionMatchRulesTypes;
 
 export type GenericTextMatchRule = BaseRuleWithStringValue & {
-    rule_type: TextMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: TextMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: TextMatchingOptions;
-});
+  };
 };
 
 export type GenericNumericMatchRule = BaseRuleWithNumericValue & {
-    rule_type: NumericMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: NumericMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: NumericMatchingOptions;
-});
+  };
 };
 
 export type GenericBoolMatchRule = BaseRuleWithBooleanValue & {
-    rule_type: BoolMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: BoolMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type GenericSetMatchRule = BaseRuleWithStringValue & {
-    rule_type: string;
-    matching?: (BaseMatch & {
+  rule_type: string;
+  matching?: BaseMatch & {
     match_type?: SetMatchingOptions;
-});
+  };
 };
 
 export type GenericKey = {
-    /**
-     * The name of the key whose value will be retrieved and compared against the rule's `value`.
-     */
-    key?: string;
+  /**
+   * The name of the key whose value will be retrieved and compared against the rule's `value`.
+   */
+  key?: string;
 };
 
 export type GenericTextKeyValueMatchRule = BaseRuleWithStringValue & {
-    rule_type: GenericTextKeyValueMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: GenericTextKeyValueMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: TextMatchingOptions;
-});
+  };
 } & GenericKey;
 
 export type GenericNumericKeyValueMatchRule = BaseRuleWithNumericValue & {
-    rule_type: GenericNumericKeyValueMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: GenericNumericKeyValueMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: NumericMatchingOptions;
-});
+  };
 } & GenericKey;
 
 export type GenericBoolKeyValueMatchRule = BaseRuleWithBooleanValue & {
-    rule_type: GenericBoolKeyValueMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: GenericBoolKeyValueMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 } & GenericKey;
 
 export type VisitorDataExistsMatchRule = BaseRuleWithBooleanValue & {
-    rule_type: VisitorDataExistsMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: VisitorDataExistsMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type CookieMatchRule = BaseRuleWithStringValue & {
-    rule_type: CookieMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: CookieMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: CookieMatchingOptions;
-});
-    /**
-     * The name of the cookie which value is compared to the given rule value
-     */
-    key?: string;
+  };
+  /**
+   * The name of the cookie which value is compared to the given rule value
+   */
+  key?: string;
 };
 
 export type CountryMatchRule = BaseRuleWithCountryCodeValue & {
-    rule_type: CountryMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: CountryMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type JsConditionMatchRule = BaseRuleWithJsCodeValue & {
-    rule_type: JsConditionMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: JsConditionMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type VisitorTypeMatchRule = BaseRuleWithVisitorTypeValue & {
-    rule_type: VisitorTypeMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: VisitorTypeMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type LanguageMatchRule = BaseRuleWithLanguageCodeValue & {
-    rule_type: LanguageMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: LanguageMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type GoalTriggeredMatchRule = BaseRuleWithGoalTriggeredValue & {
-    rule_type: GoalTriggeredMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: GoalTriggeredMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type SegmentBucketedMatchRule = BaseRuleWithSegmentBucketedValue & {
-    rule_type: SegmentBucketedMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: SegmentBucketedMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
-export type ExperienceBucketedMatchRule = BaseRuleWithExperienceBucketedValue & {
+export type ExperienceBucketedMatchRule =
+  BaseRuleWithExperienceBucketedValue & {
     rule_type: string;
-    matching?: (BaseMatch & {
-    match_type?: ChoiceMatchingOptions;
-});
-};
+    matching?: BaseMatch & {
+      match_type?: ChoiceMatchingOptions;
+    };
+  };
 
 export type DayOfWeekMatchRule = BaseRuleWithDayOfWeekValue & {
-    rule_type: DayOfWeekMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: DayOfWeekMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: NumericMatchingOptions;
-});
+  };
 };
 
 export type HourOfDayMatchRule = BaseRuleWithHourOfDayValue & {
-    rule_type: HourOfDayMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: HourOfDayMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: NumericMatchingOptions;
-});
+  };
 };
 
 export type MinuteOfHourMatchRule = BaseRuleWithMinuteOfHourValue & {
-    rule_type: MinuteOfHourMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: MinuteOfHourMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: NumericMatchingOptions;
-});
+  };
 };
 
 export type BrowserNameMatchRule = BaseRuleWithBrowserNameValue & {
-    rule_type: BrowserNameMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: BrowserNameMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type OsMatchRule = BaseRuleWithOsValue & {
-    rule_type: OsMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: OsMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: ChoiceMatchingOptions;
-});
+  };
 };
 
 export type WeatherConditionMatchRule = BaseRuleWithWeatherConditionValue & {
-    rule_type: WeatherConditionMatchRulesTypes;
-    matching?: (BaseMatch & {
+  rule_type: WeatherConditionMatchRulesTypes;
+  matching?: BaseMatch & {
     match_type?: TextMatchingOptions;
-});
+  };
 };
 
-export type RuleElementNoUrl = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | CookieMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementNoUrl =
+  | GenericTextMatchRule
+  | GenericNumericMatchRule
+  | GenericBoolMatchRule
+  | CookieMatchRule
+  | GenericTextKeyValueMatchRule
+  | GenericNumericKeyValueMatchRule
+  | GenericBoolKeyValueMatchRule
+  | CountryMatchRule
+  | LanguageMatchRule
+  | GoalTriggeredMatchRule
+  | SegmentBucketedMatchRule
+  | DayOfWeekMatchRule
+  | HourOfDayMatchRule
+  | MinuteOfHourMatchRule
+  | BrowserNameMatchRule
+  | OsMatchRule
+  | WeatherConditionMatchRule
+  | VisitorTypeMatchRule
+  | JsConditionMatchRule
+  | VisitorDataExistsMatchRule;
 
-export type RuleElement = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule;
+export type RuleElement =
+  | GenericTextMatchRule
+  | GenericNumericMatchRule
+  | GenericBoolMatchRule
+  | GenericTextKeyValueMatchRule
+  | GenericNumericKeyValueMatchRule
+  | GenericBoolKeyValueMatchRule
+  | CookieMatchRule
+  | CountryMatchRule
+  | LanguageMatchRule
+  | GoalTriggeredMatchRule
+  | SegmentBucketedMatchRule
+  | DayOfWeekMatchRule
+  | HourOfDayMatchRule
+  | MinuteOfHourMatchRule
+  | BrowserNameMatchRule
+  | OsMatchRule
+  | WeatherConditionMatchRule
+  | VisitorTypeMatchRule
+  | JsConditionMatchRule;
 
-export type RuleElementAudience = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementAudience =
+  | GenericTextMatchRule
+  | GenericNumericMatchRule
+  | GenericBoolMatchRule
+  | GenericTextKeyValueMatchRule
+  | GenericNumericKeyValueMatchRule
+  | GenericBoolKeyValueMatchRule
+  | CookieMatchRule
+  | CountryMatchRule
+  | LanguageMatchRule
+  | GoalTriggeredMatchRule
+  | SegmentBucketedMatchRule
+  | DayOfWeekMatchRule
+  | HourOfDayMatchRule
+  | MinuteOfHourMatchRule
+  | BrowserNameMatchRule
+  | OsMatchRule
+  | WeatherConditionMatchRule
+  | VisitorTypeMatchRule
+  | JsConditionMatchRule
+  | VisitorDataExistsMatchRule;
 
 export enum TextMatchingOptions {
-    MATCHES = 'matches',
-    REGEX_MATCHES = 'regexMatches',
-    CONTAINS = 'contains',
-    ENDS_WITH = 'endsWith',
-    STARTS_WITH = 'startsWith'
+  MATCHES = 'matches',
+  REGEX_MATCHES = 'regexMatches',
+  CONTAINS = 'contains',
+  ENDS_WITH = 'endsWith',
+  STARTS_WITH = 'startsWith'
 }
 
 export enum CookieMatchingOptions {
-    MATCHES = 'matches',
-    REGEX_MATCHES = 'regexMatches',
-    CONTAINS = 'contains',
-    ENDS_WITH = 'endsWith',
-    STARTS_WITH = 'startsWith',
-    EXISTS = 'exists',
-    DOES_NOT_EXIST = 'doesNotExist'
+  MATCHES = 'matches',
+  REGEX_MATCHES = 'regexMatches',
+  CONTAINS = 'contains',
+  ENDS_WITH = 'endsWith',
+  STARTS_WITH = 'startsWith',
+  EXISTS = 'exists',
+  DOES_NOT_EXIST = 'doesNotExist'
 }
 
 export enum NumericMatchingOptions {
-    EQUALS_NUMBER = 'equalsNumber',
-    LESS = 'less',
-    LESS_EQUAL = 'lessEqual'
+  EQUALS_NUMBER = 'equalsNumber',
+  LESS = 'less',
+  LESS_EQUAL = 'lessEqual'
 }
 
 export enum ChoiceMatchingOptions {
-    EQUALS = 'equals'
+  EQUALS = 'equals'
 }
 
 export enum ChoiceContainsOptions {
-    CONTAINS = 'contains'
+  CONTAINS = 'contains'
 }
 
 export enum SetMatchingOptions {
-    IS_IN = 'isIn'
+  IS_IN = 'isIn'
 }
 
 /**
@@ -654,20 +740,20 @@ export enum SetMatchingOptions {
  *
  */
 export type RuleObject = {
+  /**
+   * An array of AND-blocks. The overall rule matches if any of these AND-blocks match.
+   */
+  OR?: Array<{
     /**
-     * An array of AND-blocks. The overall rule matches if any of these AND-blocks match.
+     * An array of OR_WHEN-blocks. This AND-block matches if all its OR_WHEN-blocks match.
      */
-    OR?: Array<{
-        /**
-         * An array of OR_WHEN-blocks. This AND-block matches if all its OR_WHEN-blocks match.
-         */
-        AND?: Array<{
-            /**
-             * An array of individual rule elements. This OR_WHEN-block matches if any of its rule elements match.
-             */
-            OR_WHEN?: Array<RuleElement>;
-        }>;
+    AND?: Array<{
+      /**
+       * An array of individual rule elements. This OR_WHEN-block matches if any of its rule elements match.
+       */
+      OR_WHEN?: Array<RuleElement>;
     }>;
+  }>;
 } | null;
 
 /**
@@ -676,105 +762,105 @@ export type RuleObject = {
  *
  */
 export type RuleObjectNoUrl = {
+  /**
+   * An array of AND-blocks.
+   */
+  OR?: Array<{
     /**
-     * An array of AND-blocks.
+     * An array of OR_WHEN-blocks.
      */
-    OR?: Array<{
-        /**
-         * An array of OR_WHEN-blocks.
-         */
-        AND?: Array<{
-            /**
-             * An array of individual rule elements that do not involve URL matching.
-             */
-            OR_WHEN?: Array<RuleElementNoUrl>;
-        }>;
+    AND?: Array<{
+      /**
+       * An array of individual rule elements that do not involve URL matching.
+       */
+      OR_WHEN?: Array<RuleElementNoUrl>;
     }>;
+  }>;
 } | null;
 
 /**
  * This one describes a logical rule that is being used inside the app for triggering goals, matching audiences etc
  */
 export type RuleObjectAudience = {
+  /**
+   * This describes an outer set of blocks which are evaluated using OR's between them
+   */
+  OR?: Array<{
     /**
-     * This describes an outer set of blocks which are evaluated using OR's between them
+     * This describes a colections of logical blocks which are evaluated using AND's between them
      */
-    OR?: Array<{
-        /**
-         * This describes a colections of logical blocks which are evaluated using AND's between them
-         */
-        AND?: Array<{
-            /**
-             * This describes a colections of logical blocks which are evaluated using OR's between them
-             */
-            OR_WHEN?: Array<RuleElementAudience>;
-        }>;
+    AND?: Array<{
+      /**
+       * This describes a colections of logical blocks which are evaluated using OR's between them
+       */
+      OR_WHEN?: Array<RuleElementAudience>;
     }>;
+  }>;
 } | null;
 
 export type Base64Image = {
-    /**
-     * The base64 encoded string representation of the image's binary data.
-     */
-    data?: string;
+  /**
+   * The base64 encoded string representation of the image's binary data.
+   */
+  data?: string;
 };
 
 export type ErrorData = {
-    code?: number;
-    message?: string;
-    fields?: string;
+  code?: number;
+  message?: string;
+  fields?: string;
 };
 
 export type SuccessData = {
-    code?: number;
-    message?: string;
+  code?: number;
+  message?: string;
 };
 
 export type ImportProjectDataSuccess = SuccessData & {
+  /**
+   * List of imported objects
+   */
+  imported?: {
     /**
-     * List of imported objects
+     * List of created experiences. Empty if nothing imported
      */
-    imported?: {
-        /**
-         * List of created experiences. Empty if nothing imported
-         */
-        experiences?: Array<(number)>;
-        /**
-         * List of created audiences. Empty if nothing imported
-         */
-        audiences?: Array<(number)>;
-        /**
-         * List of created locations. Empty if nothing imported
-         */
-        locations?: Array<(number)>;
-        /**
-         * List of created goals. Empty if nothing imported
-         */
-        goals?: Array<(number)>;
-        /**
-         * List of created hypothesis. Empty if nothing imported
-         */
-        hypothesis?: Array<(number)>;
-    };
+    experiences?: Array<number>;
+    /**
+     * List of created audiences. Empty if nothing imported
+     */
+    audiences?: Array<number>;
+    /**
+     * List of created locations. Empty if nothing imported
+     */
+    locations?: Array<number>;
+    /**
+     * List of created goals. Empty if nothing imported
+     */
+    goals?: Array<number>;
+    /**
+     * List of created hypothesis. Empty if nothing imported
+     */
+    hypothesis?: Array<number>;
+  };
 };
 
 export type BulkSuccessData = SuccessData & {
-    code?: number;
-    /**
-     * List of unprocessed entities. Would be empty, if all passed entities processed
-     */
-    errors?: Array<BulkEntityError>;
+  code?: number;
+  /**
+   * List of unprocessed entities. Would be empty, if all passed entities processed
+   */
+  errors?: Array<BulkEntityError>;
 };
 
 export type BulkEntityError = {
-    /**
-     * The unique identifier of the entity that could not be processed.
-     */
-    id?: number;
-    /**
-     * A message explaining the reason for the failure for this specific entity.
-     */
-    message?: string;
+  /**
+   * The unique identifier of the entity that could not be processed.
+   */
+  id?: number;
+  /**
+   * A message explaining the reason for the failure for this specific entity.
+   */
+  message?: string;
 };
 
 /**
@@ -783,41 +869,41 @@ export type BulkEntityError = {
 export type UTC_Offset = number;
 
 export type GA_SettingsBase = {
-    /**
-     * If true, integration with Google Analytics is enabled for this project or experience, allowing experiment data to be sent to GA.
-     */
-    enabled?: boolean;
+  /**
+   * If true, integration with Google Analytics is enabled for this project or experience, allowing experiment data to be sent to GA.
+   */
+  enabled?: boolean;
 };
 
 export type IntegrationGA3 = {
-    type?: 'ga3';
-    /**
-     * The Universal Analytics Property ID (e.g., "UA-XXXXXXXX-Y") to which Convert experiment data will be sent.
-     */
-    property_UA?: (string) | null;
+  type?: 'ga3';
+  /**
+   * The Universal Analytics Property ID (e.g., "UA-XXXXXXXX-Y") to which Convert experiment data will be sent.
+   */
+  property_UA?: string | null;
 };
 
 export enum type {
-    GA3 = 'ga3'
+  GA3 = 'ga3'
 }
 
 export type IntegrationGA4Base = {
-    type?: 'ga4';
-    /**
-     * The GA4 Measurement ID (e.g., "G-XXXXXXXXXX") for the data stream where Convert experiment data will be sent.
-     */
-    measurementId?: string;
+  type?: 'ga4';
+  /**
+   * The GA4 Measurement ID (e.g., "G-XXXXXXXXXX") for the data stream where Convert experiment data will be sent.
+   */
+  measurementId?: string;
 };
 
 export enum type2 {
-    GA4 = 'ga4'
+  GA4 = 'ga4'
 }
 
 export type IntegrationGA4 = IntegrationGA4Base & {
-    /**
-     * ID of the ga4 property where data will be sent. Used internally for API calls to GoogleAnalytics
-     */
-    propertyId?: string;
+  /**
+   * ID of the ga4 property where data will be sent. Used internally for API calls to GoogleAnalytics
+   */
+  propertyId?: string;
 };
 
 /**
@@ -828,27 +914,27 @@ export type IntegrationGA4 = IntegrationGA4Base & {
  *
  */
 export enum GenericListMatchingOptions {
-    ANY = 'any',
-    ALL = 'all'
+  ANY = 'any',
+  ALL = 'all'
 }
 
 export type VisitorInsightsBase = {
-    /**
-     * If true, Convert Signals™ is enabled for the project, allowing the system to capture sessions exhibiting user frustration or usability issues.
-     *
-     */
-    enabled?: boolean;
-    /**
-     * True when all text elements (apart from placeholders) should be obfuscated inside a recording.
-     *
-     */
-    obfuscate_text?: boolean;
-    /**
-     * The percentage of visitors included in sampling for Convert Signals session recordings and Heatmaps for this project.
-     * Higher values collect data from a larger share of traffic and consume allocation faster.
-     *
-     */
-    sampling_rate?: 5 | 10 | 20 | 30 | 40 | 50;
+  /**
+   * If true, Convert Signals™ is enabled for the project, allowing the system to capture sessions exhibiting user frustration or usability issues.
+   *
+   */
+  enabled?: boolean;
+  /**
+   * True when all text elements (apart from placeholders) should be obfuscated inside a recording.
+   *
+   */
+  obfuscate_text?: boolean;
+  /**
+   * The percentage of visitors included in sampling for Convert Signals session recordings and Heatmaps for this project.
+   * Higher values collect data from a larger share of traffic and consume allocation faster.
+   *
+   */
+  sampling_rate?: 5 | 10 | 20 | 30 | 40 | 50;
 };
 
 /**
@@ -857,12 +943,12 @@ export type VisitorInsightsBase = {
  *
  */
 export enum sampling_rate {
-    '_5' = 5,
-    '_10' = 10,
-    '_20' = 20,
-    '_30' = 30,
-    '_40' = 40,
-    '_50' = 50
+  _5 = 5,
+  _10 = 10,
+  _20 = 20,
+  _30 = 30,
+  _40 = 40,
+  _50 = 50
 }
 
 /**
@@ -873,50 +959,51 @@ export enum sampling_rate {
  *
  */
 export enum NumericOutlierTypes {
-    NONE = 'none',
-    MIN_MAX = 'min_max',
-    PERCENTILE = 'percentile'
+  NONE = 'none',
+  MIN_MAX = 'min_max',
+  PERCENTILE = 'percentile'
 }
 
 export type NumericOutlierBase = {
-    detection_type: NumericOutlierTypes;
+  detection_type: NumericOutlierTypes;
 };
 
 export type NumericOutlierNone = NumericOutlierBase & {
-    detection_type?: 'none';
+  detection_type?: 'none';
 };
 
 export enum detection_type {
-    NONE = 'none'
+  NONE = 'none'
 }
 
 export type NumericOutlierMinMax = NumericOutlierBase & {
-    detection_type?: 'min_max';
-    /**
-     * Minimum value for the outlier detection, under which, the value is considered an outlier
-     */
-    min?: number;
-    /**
-     * Maximum value for the outlier detection, over which, the value is considered an outlier
-     */
-    max?: number;
+  detection_type?: 'min_max';
+  /**
+   * Minimum value for the outlier detection, under which, the value is considered an outlier
+   */
+  min?: number;
+  /**
+   * Maximum value for the outlier detection, over which, the value is considered an outlier
+   */
+  max?: number;
 };
 
 export enum detection_type2 {
-    MIN_MAX = 'min_max'
+  MIN_MAX = 'min_max'
 }
 
 export type NumericOutlierPercentile = NumericOutlierBase & {
-    detection_type?: 'percentile';
-    min?: (unknown & Percentiles);
-    max?: (unknown & Percentiles);
+  detection_type?: 'percentile';
+  min?: unknown & Percentiles;
+  max?: unknown & Percentiles;
 };
 
 export enum detection_type3 {
-    PERCENTILE = 'percentile'
+  PERCENTILE = 'percentile'
 }
 
-export type NumericOutlier = NumericOutlierNone | NumericOutlierMinMax | NumericOutlierPercentile;
+export type NumericOutlier =
+  NumericOutlierNone | NumericOutlierMinMax | NumericOutlierPercentile;
 
 /**
  * Standard percentile values used for outlier detection thresholds.
@@ -924,104 +1011,104 @@ export type NumericOutlier = NumericOutlierNone | NumericOutlierMinMax | Numeric
  *
  */
 export enum Percentiles {
-    '_1' = 1,
-    '_5' = 5,
-    '_10' = 10,
-    '_25' = 25,
-    '_50' = 50,
-    '_75' = 75,
-    '_90' = 90,
-    '_95' = 95,
-    '_99' = 99
+  _1 = 1,
+  _5 = 5,
+  _10 = 10,
+  _25 = 25,
+  _50 = 50,
+  _75 = 75,
+  _90 = 90,
+  _95 = 95,
+  _99 = 99
 }
 
 export type TimeRange = {
-    /**
-     * Unix timestamp (seconds since epoch, UTC) marking the beginning of the time range. If null, implies from the beginning of data.
-     */
-    start_time?: (number) | null;
-    /**
-     * Unix timestamp (seconds since epoch, UTC) marking the end of the time range. If null, implies up to the current time.
-     */
-    end_time?: (number) | null;
-    utc_offset?: UTC_Offset;
+  /**
+   * Unix timestamp (seconds since epoch, UTC) marking the beginning of the time range. If null, implies from the beginning of data.
+   */
+  start_time?: number | null;
+  /**
+   * Unix timestamp (seconds since epoch, UTC) marking the end of the time range. If null, implies up to the current time.
+   */
+  end_time?: number | null;
+  utc_offset?: UTC_Offset;
 };
 
 /**
  * File Object
  */
 export type UploadedFileData = {
-    /**
-     * Storage key of the uploaded file.
-     */
-    key?: string;
-    /**
-     * Original name of the uploaded file.
-     */
-    name?: string;
-    /**
-     * Endpoint to access the file resource associated with the project.
-     */
-    readonly url?: string;
+  /**
+   * Storage key of the uploaded file.
+   */
+  key?: string;
+  /**
+   * Original name of the uploaded file.
+   */
+  name?: string;
+  /**
+   * Endpoint to access the file resource associated with the project.
+   */
+  readonly url?: string;
 };
 
 /**
  * A server-generated hash that represents the object's state at the time of retrieval. When included in an update request, the operation will only succeed if the object hasn't been modified since this key was obtained. If another update has occurred in the meantime, the request will fail with a conflict error, requiring you to fetch the latest version and retry your update with the new concurrency_key. This implements optimistic concurrency control to prevent lost updates in concurrent scenarios.
  */
-export type ConcurrencyKey = (string) | null;
+export type ConcurrencyKey = string | null;
 
 /**
  * Response containing project's config data needed in order to serve experiences
  */
 export type ConfigResponseData = {
-    /**
-     * Account ID under which the project exists
-     */
-    account_id?: string;
-    project?: ConfigProject;
-    /**
-     * List of goals to be tracked in the project
-     */
-    goals?: Array<ConfigGoal>;
-    /**
-     * List of locations that are used inside this project
-     */
-    locations?: Array<ConfigLocation>;
-    /**
-     * List of audiences that are used inside this project
-     */
-    audiences?: Array<ConfigAudience>;
-    /**
-     * List of custom that are devined inside this project
-     */
-    segments?: Array<ConfigSegment>;
-    /**
-     * List of active experiences inside this project
-     */
-    experiences?: Array<ConfigExperience>;
-    /**
-     * List of archived experiences inside this project, which were archived within the last 8 months
-     */
-    archived_experiences?: Array<(string)>;
-    /**
-     * List of features inside this project. Presented only for fullstack projects
-     */
-    features?: Array<ConfigFeature>;
-    /**
-     * Flag indicating if the returned config is in debug mode
-     */
-    is_debug?: boolean;
+  /**
+   * Account ID under which the project exists
+   */
+  account_id?: string;
+  project?: ConfigProject;
+  /**
+   * List of goals to be tracked in the project
+   */
+  goals?: Array<ConfigGoal>;
+  /**
+   * List of locations that are used inside this project
+   */
+  locations?: Array<ConfigLocation>;
+  /**
+   * List of audiences that are used inside this project
+   */
+  audiences?: Array<ConfigAudience>;
+  /**
+   * List of custom that are devined inside this project
+   */
+  segments?: Array<ConfigSegment>;
+  /**
+   * List of active experiences inside this project
+   */
+  experiences?: Array<ConfigExperience>;
+  /**
+   * List of archived experiences inside this project, which were archived within the last 8 months
+   */
+  archived_experiences?: Array<string>;
+  /**
+   * List of features inside this project. Presented only for fullstack projects
+   */
+  features?: Array<ConfigFeature>;
+  /**
+   * Flag indicating if the returned config is in debug mode
+   */
+  is_debug?: boolean;
 };
 
 export type ConfigMinimalResponseData = {
-    /**
-     * Account ID
-     */
-    account_id?: string;
-    /**
-     * Project ID
-     */
-    project_id?: string;
+  /**
+   * Account ID
+   */
+  account_id?: string;
+  /**
+   * Project ID
+   */
+  project_id?: string;
 } & ConfigProjectMinimalSettings;
 
 /**
@@ -1030,458 +1117,529 @@ export type ConfigMinimalResponseData = {
  *
  */
 export type ConfigOptionalResponseData = {
-    /**
-     * Account ID
-     */
-    account_id?: string;
-    /**
-     * Project ID
-     */
-    project_id?: string;
-    visitor_insights?: VisitorInsightsData;
+  /**
+   * Account ID
+   */
+  account_id?: string;
+  /**
+   * Project ID
+   */
+  project_id?: string;
+  visitor_insights?: VisitorInsightsData;
 };
 
 /**
  * The fundamental structure representing a single modification applied within an experience's variation. The specific content and behavior of the change are determined by its `type` and detailed in the `data` object.
  */
 export type ExperienceChangeBase = {
-    type?: 'richStructure' | 'customCode' | 'defaultCode' | 'defaultCodeMultipage' | 'defaultRedirect' | 'fullStackFeature';
-    /**
-     * A flexible object containing the specific details and content for this change, structured according to the change `type`.
-     * For example, for `customCode`, it would contain `js` and `css` strings. For `defaultRedirect`, it would contain `original_pattern` and `variation_pattern`.
-     * This field is included by default when fetching a single `ExperienceChange` but might be omitted in list views unless specified in an `include` parameter.
-     *
-     */
-    data?: {
-        [key: string]: unknown;
-    };
+  type?:
+    | 'richStructure'
+    | 'customCode'
+    | 'defaultCode'
+    | 'defaultCodeMultipage'
+    | 'defaultRedirect'
+    | 'fullStackFeature';
+  /**
+   * A flexible object containing the specific details and content for this change, structured according to the change `type`.
+   * For example, for `customCode`, it would contain `js` and `css` strings. For `defaultRedirect`, it would contain `original_pattern` and `variation_pattern`.
+   * This field is included by default when fetching a single `ExperienceChange` but might be omitted in list views unless specified in an `include` parameter.
+   *
+   */
+  data?: {
+    [key: string]: unknown;
+  };
 };
 
 export enum type3 {
-    RICH_STRUCTURE = 'richStructure',
-    CUSTOM_CODE = 'customCode',
-    DEFAULT_CODE = 'defaultCode',
-    DEFAULT_CODE_MULTIPAGE = 'defaultCodeMultipage',
-    DEFAULT_REDIRECT = 'defaultRedirect',
-    FULL_STACK_FEATURE = 'fullStackFeature'
+  RICH_STRUCTURE = 'richStructure',
+  CUSTOM_CODE = 'customCode',
+  DEFAULT_CODE = 'defaultCode',
+  DEFAULT_CODE_MULTIPAGE = 'defaultCodeMultipage',
+  DEFAULT_REDIRECT = 'defaultRedirect',
+  FULL_STACK_FEATURE = 'fullStackFeature'
 }
 
 /**
  * Represents the unique identifier of an existing change within an experience variation. Used when updating or referencing a specific change.
  */
 export type ExperienceChangeId = {
-    /**
-     * The unique numerical identifier for this specific change.
-     */
-    id: number;
+  /**
+   * The unique numerical identifier for this specific change.
+   */
+  id: number;
 };
 
 /**
  * Represents the unique identifier of a change, typically when returned by the API after creation or in a list.
  */
 export type ExperienceChangeIdReadOnly = {
-    /**
-     * The unique numerical identifier for this specific change.
-     */
-    readonly id?: number;
+  /**
+   * The unique numerical identifier for this specific change.
+   */
+  readonly id?: number;
 };
 
 /**
  * Object that represents one change done inside an experience
  */
-export type ExperienceChangeServing = ExperienceChangeDefaultCodeDataServing | ExperienceChangeDefaultCodeMultipageDataServing | ExperienceChangeDefaultRedirectDataServing | ExperienceChangeCustomCodeDataServing | ExperienceChangeRichStructureDataServing | ExperienceChangeFullStackFeatureServing;
+export type ExperienceChangeServing =
+  | ExperienceChangeDefaultCodeDataServing
+  | ExperienceChangeDefaultCodeMultipageDataServing
+  | ExperienceChangeDefaultRedirectDataServing
+  | ExperienceChangeCustomCodeDataServing
+  | ExperienceChangeRichStructureDataServing
+  | ExperienceChangeFullStackFeatureServing;
 
 /**
  * Represents a single, specific modification applied as part of an experience's variation. The exact structure and content depend on the `type` of change.
  */
-export type ExperienceChange = ExperienceChangeDefaultCodeData | ExperienceChangeDefaultCodeMultipageData | ExperienceChangeDefaultRedirectData | ExperienceChangeCustomCodeData | ExperienceChangeRichStructureData | ExperienceChangeFullStackFeature;
+export type ExperienceChange =
+  | ExperienceChangeDefaultCodeData
+  | ExperienceChangeDefaultCodeMultipageData
+  | ExperienceChangeDefaultRedirectData
+  | ExperienceChangeCustomCodeData
+  | ExperienceChangeRichStructureData
+  | ExperienceChangeFullStackFeature;
 
 /**
  * Data structure for adding a new change to an experience variation. The `id` field is omitted as it will be assigned upon creation.
  */
-export type ExperienceChangeAdd = ExperienceChangeDefaultCodeDataAdd | ExperienceChangeDefaultCodeMultipageDataAdd | ExperienceChangeDefaultRedirectDataAdd | ExperienceChangeCustomCodeDataAdd | ExperienceChangeRichStructureDataAdd | ExperienceChangeFullStackFeatureAdd;
+export type ExperienceChangeAdd =
+  | ExperienceChangeDefaultCodeDataAdd
+  | ExperienceChangeDefaultCodeMultipageDataAdd
+  | ExperienceChangeDefaultRedirectDataAdd
+  | ExperienceChangeCustomCodeDataAdd
+  | ExperienceChangeRichStructureDataAdd
+  | ExperienceChangeFullStackFeatureAdd;
 
 /**
  * Data structure for updating an existing change within an experience variation. Requires the `id` of the change to be modified.
  */
-export type ExperienceChangeUpdate = ExperienceChangeDefaultCodeDataUpdate | ExperienceChangeDefaultCodeMultipageDataUpdate | ExperienceChangeDefaultRedirectDataUpdate | ExperienceChangeRichStructureDataUpdate | ExperienceChangeCustomCodeDataUpdate | ExperienceChangeFullStackFeatureUpdate;
+export type ExperienceChangeUpdate =
+  | ExperienceChangeDefaultCodeDataUpdate
+  | ExperienceChangeDefaultCodeMultipageDataUpdate
+  | ExperienceChangeDefaultRedirectDataUpdate
+  | ExperienceChangeRichStructureDataUpdate
+  | ExperienceChangeCustomCodeDataUpdate
+  | ExperienceChangeFullStackFeatureUpdate;
 
 /**
  * Data structure for defining a change when updating a collection of changes (e.g., within a variation update), where the `id` might be part of a parent object or implied.
  */
-export type ExperienceChangeUpdateNoId = ExperienceChangeDefaultCodeDataUpdateNoId | ExperienceChangeDefaultCodeMultipageDataUpdateNoId | ExperienceChangeDefaultRedirectDataUpdateNoId | ExperienceChangeRichStructureDataUpdateNoId | ExperienceChangeCustomCodeDataUpdateNoId | ExperienceChangeFullStackFeatureUpdateNoId;
+export type ExperienceChangeUpdateNoId =
+  | ExperienceChangeDefaultCodeDataUpdateNoId
+  | ExperienceChangeDefaultCodeMultipageDataUpdateNoId
+  | ExperienceChangeDefaultRedirectDataUpdateNoId
+  | ExperienceChangeRichStructureDataUpdateNoId
+  | ExperienceChangeCustomCodeDataUpdateNoId
+  | ExperienceChangeFullStackFeatureUpdateNoId;
 
 /**
  * Defines a standard code-based change, typically generated by the Visual Editor for modifications like text replacement, style changes, or element removal. It can include CSS, Convert's internal JS representation, and custom JS.
  */
 export type ExperienceChangeDefaultCodeDataBase = ExperienceChangeBase & {
-    type?: 'defaultCode';
+  type?: 'defaultCode';
+  /**
+   * Describes structure for "defaultCode" type of experience change
+   */
+  data?: {
     /**
-     * Describes structure for "defaultCode" type of experience change
+     * CSS code to be applied by this change
      */
-    data?: {
-        /**
-         * CSS code to be applied by this change
-         */
-        css?: (string) | null;
-        /**
-         * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
-         */
-        js?: (string) | null;
-        /**
-         * Custom javascript code to be applied by this change
-         */
-        custom_js?: (string) | null;
-    };
+    css?: string | null;
+    /**
+     * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
+     */
+    js?: string | null;
+    /**
+     * Custom javascript code to be applied by this change
+     */
+    custom_js?: string | null;
+  };
 };
 
 export enum type4 {
-    DEFAULT_CODE = 'defaultCode'
+  DEFAULT_CODE = 'defaultCode'
 }
 
 /**
  * Represents a 'defaultCode' type change, including its system-assigned ID.
  */
-export type ExperienceChangeDefaultCodeData = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeDataBase & {
+export type ExperienceChangeDefaultCodeData = ExperienceChangeIdReadOnly &
+  ExperienceChangeDefaultCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-};
+  };
 
 /**
  * Describes structure for "defaultCode" type of experience change
  */
-export type ExperienceChangeDefaultCodeDataServing = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeDataBase;
+export type ExperienceChangeDefaultCodeDataServing =
+  ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeDataBase;
 
 /**
  * Data for creating a new 'defaultCode' type change.
  */
-export type ExperienceChangeDefaultCodeDataAdd = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeDataBase & {
+export type ExperienceChangeDefaultCodeDataAdd = ExperienceChangeIdReadOnly &
+  ExperienceChangeDefaultCodeDataBase & {
     data: unknown;
-};
+  };
 
 /**
  * Data for updating a 'defaultCode' type change when its ID is managed externally.
  */
-export type ExperienceChangeDefaultCodeDataUpdateNoId = ExperienceChangeDefaultCodeDataBase & {
+export type ExperienceChangeDefaultCodeDataUpdateNoId =
+  ExperienceChangeDefaultCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating an existing 'defaultCode' type change, identified by its `id`.
  */
-export type ExperienceChangeDefaultCodeDataUpdate = ExperienceChangeId & ExperienceChangeDefaultCodeDataBase & {
+export type ExperienceChangeDefaultCodeDataUpdate = ExperienceChangeId &
+  ExperienceChangeDefaultCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Defines a URL redirect, typically used in Split URL experiments. It specifies how to match an original URL and construct the URL for the variation page.
  */
 export type ExperienceChangeDefaultRedirectDataBase = ExperienceChangeBase & {
-    type?: 'defaultRedirect';
+  type?: 'defaultRedirect';
+  /**
+   * Describes structure for "defaultRedirect" type of experience change
+   */
+  data?: {
     /**
-     * Describes structure for "defaultRedirect" type of experience change
+     * Defines whether the URL matching is case sensitive or not
      */
-    data?: {
-        /**
-         * Defines whether the URL matching is case sensitive or not
-         */
-        case_sensitive?: boolean;
-        /**
-         * Pattern for matching the Original URL in order to construct the redirect URL
-         */
-        original_pattern?: string;
-        /**
-         * String used to construct the variation redirect URL. This string can contain matches from original_url or it can be a standard URL
-         */
-        variation_pattern?: string;
-    };
+    case_sensitive?: boolean;
+    /**
+     * Pattern for matching the Original URL in order to construct the redirect URL
+     */
+    original_pattern?: string;
+    /**
+     * String used to construct the variation redirect URL. This string can contain matches from original_url or it can be a standard URL
+     */
+    variation_pattern?: string;
+  };
 };
 
 export enum type5 {
-    DEFAULT_REDIRECT = 'defaultRedirect'
+  DEFAULT_REDIRECT = 'defaultRedirect'
 }
 
 /**
  * Represents a 'defaultRedirect' type change, including its system-assigned ID.
  */
-export type ExperienceChangeDefaultRedirectData = ExperienceChangeIdReadOnly & ExperienceChangeDefaultRedirectDataBase & {
+export type ExperienceChangeDefaultRedirectData = ExperienceChangeIdReadOnly &
+  ExperienceChangeDefaultRedirectDataBase & {
     concurrency_key?: ConcurrencyKey;
-};
+  };
 
 /**
  * Describes structure for "defaultRedirect" type of experience change
  */
-export type ExperienceChangeDefaultRedirectDataServing = ExperienceChangeIdReadOnly & ExperienceChangeDefaultRedirectDataBase;
+export type ExperienceChangeDefaultRedirectDataServing =
+  ExperienceChangeIdReadOnly & ExperienceChangeDefaultRedirectDataBase;
 
 /**
  * Data for creating a new 'defaultRedirect' type change.
  */
-export type ExperienceChangeDefaultRedirectDataAdd = ExperienceChangeIdReadOnly & ExperienceChangeDefaultRedirectDataBase & {
-    data: unknown;
-};
+export type ExperienceChangeDefaultRedirectDataAdd =
+  ExperienceChangeIdReadOnly &
+    ExperienceChangeDefaultRedirectDataBase & {
+      data: unknown;
+    };
 
 /**
  * Data for updating a 'defaultRedirect' type change when its ID is managed externally.
  */
-export type ExperienceChangeDefaultRedirectDataUpdateNoId = ExperienceChangeDefaultRedirectDataBase & {
+export type ExperienceChangeDefaultRedirectDataUpdateNoId =
+  ExperienceChangeDefaultRedirectDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating an existing 'defaultRedirect' type change, identified by its `id`.
  */
-export type ExperienceChangeDefaultRedirectDataUpdate = ExperienceChangeId & ExperienceChangeDefaultRedirectDataBase & {
+export type ExperienceChangeDefaultRedirectDataUpdate = ExperienceChangeId &
+  ExperienceChangeDefaultRedirectDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Defines a standard code-based change that applies to a specific page within a Multi-page Funnel experiment. This allows different code (CSS, JS) to be applied to different steps of the funnel for the same variation.
  */
-export type ExperienceChangeDefaultCodeMultipageDataBase = ExperienceChangeBase & {
+export type ExperienceChangeDefaultCodeMultipageDataBase =
+  ExperienceChangeBase & {
     type?: 'defaultCodeMultipage';
     /**
      * Describes structure for "defaultCodeMultipage" type of experience change
      */
     data?: {
-        /**
-         * CSS code to be applied by this change
-         */
-        css?: (string) | null;
-        /**
-         * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
-         */
-        js?: (string) | null;
-        /**
-         * Custom javascript code to be applied by this change
-         */
-        custom_js?: (string) | null;
-        /**
-         * The **id** of the page connected to this change.
-         */
-        page_id?: string;
+      /**
+       * CSS code to be applied by this change
+       */
+      css?: string | null;
+      /**
+       * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
+       */
+      js?: string | null;
+      /**
+       * Custom javascript code to be applied by this change
+       */
+      custom_js?: string | null;
+      /**
+       * The **id** of the page connected to this change.
+       */
+      page_id?: string;
     };
-};
+  };
 
 export enum type6 {
-    DEFAULT_CODE_MULTIPAGE = 'defaultCodeMultipage'
+  DEFAULT_CODE_MULTIPAGE = 'defaultCodeMultipage'
 }
 
 /**
  * Represents a 'defaultCodeMultipage' type change, including its system-assigned ID.
  */
-export type ExperienceChangeDefaultCodeMultipageData = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeMultipageDataBase & {
-    concurrency_key?: ConcurrencyKey;
-};
+export type ExperienceChangeDefaultCodeMultipageData =
+  ExperienceChangeIdReadOnly &
+    ExperienceChangeDefaultCodeMultipageDataBase & {
+      concurrency_key?: ConcurrencyKey;
+    };
 
 /**
  * Describes structure for "defaultCodeMultipage" type of experience change
  */
-export type ExperienceChangeDefaultCodeMultipageDataServing = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeMultipageDataBase;
+export type ExperienceChangeDefaultCodeMultipageDataServing =
+  ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeMultipageDataBase;
 
 /**
  * Data for creating a new 'defaultCodeMultipage' type change.
  */
-export type ExperienceChangeDefaultCodeMultipageDataAdd = ExperienceChangeIdReadOnly & ExperienceChangeDefaultCodeMultipageDataBase & {
-    data: unknown;
-};
+export type ExperienceChangeDefaultCodeMultipageDataAdd =
+  ExperienceChangeIdReadOnly &
+    ExperienceChangeDefaultCodeMultipageDataBase & {
+      data: unknown;
+    };
 
 /**
  * Data for updating a 'defaultCodeMultipage' type change when its ID is managed externally.
  */
-export type ExperienceChangeDefaultCodeMultipageDataUpdateNoId = ExperienceChangeDefaultCodeMultipageDataBase & {
+export type ExperienceChangeDefaultCodeMultipageDataUpdateNoId =
+  ExperienceChangeDefaultCodeMultipageDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating an existing 'defaultCodeMultipage' type change, identified by its `id`.
  */
-export type ExperienceChangeDefaultCodeMultipageDataUpdate = ExperienceChangeId & ExperienceChangeDefaultCodeMultipageDataBase & {
-    concurrency_key?: ConcurrencyKey;
-} & unknown;
+export type ExperienceChangeDefaultCodeMultipageDataUpdate =
+  ExperienceChangeId &
+    ExperienceChangeDefaultCodeMultipageDataBase & {
+      concurrency_key?: ConcurrencyKey;
+    } & unknown;
 
 /**
  * Defines a complex change, often involving multiple DOM manipulations or structured data, typically generated by advanced Visual Editor interactions or specific integrations. (Primarily for internal or advanced programmatic use).
  */
 export type ExperienceChangeRichStructureDataBase = ExperienceChangeBase & {
-    type?: 'richStructure';
+  type?: 'richStructure';
+  /**
+   * Describes structure for "defaultCode" type of experience change
+   */
+  data?: {
     /**
-     * Describes structure for "defaultCode" type of experience change
+     * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
      */
-    data?: {
-        /**
-         * Javascript code generated by the visual editor or written in the same structure, to be applied by this experience change
-         */
-        js?: (string) | null;
-        /**
-         * CSS selector of the element to which the change refers to, if this is a change concerning one DOM element
-         */
-        selector?: string;
-        /**
-         * The **id** of the page connected to this change, in case this is a **multi-page** experiment
-         */
-        page_id?: string;
-        /**
-         * Various key - value data
-         */
-        [key: string]: (string) | undefined;
-    };
+    js?: string | null;
+    /**
+     * CSS selector of the element to which the change refers to, if this is a change concerning one DOM element
+     */
+    selector?: string;
+    /**
+     * The **id** of the page connected to this change, in case this is a **multi-page** experiment
+     */
+    page_id?: string;
+    /**
+     * Various key - value data
+     */
+    [key: string]: string | undefined;
+  };
 };
 
 export enum type7 {
-    RICH_STRUCTURE = 'richStructure'
+  RICH_STRUCTURE = 'richStructure'
 }
 
 /**
  * Represents a 'richStructure' type change, including its system-assigned ID.
  */
-export type ExperienceChangeRichStructureData = ExperienceChangeIdReadOnly & ExperienceChangeRichStructureDataBase & {
+export type ExperienceChangeRichStructureData = ExperienceChangeIdReadOnly &
+  ExperienceChangeRichStructureDataBase & {
     concurrency_key?: ConcurrencyKey;
-};
+  };
 
 /**
  * Describes structure for "defaultCode" type of experience change
  */
-export type ExperienceChangeRichStructureDataServing = ExperienceChangeIdReadOnly & ExperienceChangeRichStructureDataBase;
+export type ExperienceChangeRichStructureDataServing =
+  ExperienceChangeIdReadOnly & ExperienceChangeRichStructureDataBase;
 
 /**
  * Data for creating a new 'richStructure' type change.
  */
-export type ExperienceChangeRichStructureDataAdd = ExperienceChangeIdReadOnly & ExperienceChangeRichStructureDataBase & {
+export type ExperienceChangeRichStructureDataAdd = ExperienceChangeIdReadOnly &
+  ExperienceChangeRichStructureDataBase & {
     data: unknown;
-};
+  };
 
 /**
  * Data for updating a 'richStructure' type change when its ID is managed externally.
  */
-export type ExperienceChangeRichStructureDataUpdateNoId = ExperienceChangeRichStructureDataBase & {
+export type ExperienceChangeRichStructureDataUpdateNoId =
+  ExperienceChangeRichStructureDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating an existing 'richStructure' type change, identified by its `id`.
  */
-export type ExperienceChangeRichStructureDataUpdate = ExperienceChangeId & ExperienceChangeRichStructureDataBase & {
+export type ExperienceChangeRichStructureDataUpdate = ExperienceChangeId &
+  ExperienceChangeRichStructureDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Defines a change applied purely through custom-written CSS and/or JavaScript code, bypassing the Visual Editor's generated code. This offers maximum flexibility for developers.
  */
 export type ExperienceChangeCustomCodeDataBase = ExperienceChangeBase & {
-    type?: 'customCode';
+  type?: 'customCode';
+  /**
+   * Describes structure for "defaultCode" type of experience change
+   */
+  data?: {
     /**
-     * Describes structure for "defaultCode" type of experience change
+     * CSS code to be applied by this change
      */
-    data?: {
-        /**
-         * CSS code to be applied by this change
-         */
-        css?: (string) | null;
-        /**
-         * Custom javascript code to be applied by this change
-         */
-        js?: (string) | null;
-        /**
-         * The **id** of the page connected to this change, in case this is a **multi-page** experiment
-         */
-        page_id?: string;
-    };
+    css?: string | null;
+    /**
+     * Custom javascript code to be applied by this change
+     */
+    js?: string | null;
+    /**
+     * The **id** of the page connected to this change, in case this is a **multi-page** experiment
+     */
+    page_id?: string;
+  };
 };
 
 export enum type8 {
-    CUSTOM_CODE = 'customCode'
+  CUSTOM_CODE = 'customCode'
 }
 
 /**
  * Represents a 'customCode' type change, including its system-assigned ID.
  */
-export type ExperienceChangeCustomCodeData = ExperienceChangeIdReadOnly & ExperienceChangeCustomCodeDataBase & {
+export type ExperienceChangeCustomCodeData = ExperienceChangeIdReadOnly &
+  ExperienceChangeCustomCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-};
+  };
 
 /**
  * Describes structure for "defaultCode" type of experience change
  */
-export type ExperienceChangeCustomCodeDataServing = ExperienceChangeIdReadOnly & ExperienceChangeCustomCodeDataBase;
+export type ExperienceChangeCustomCodeDataServing = ExperienceChangeIdReadOnly &
+  ExperienceChangeCustomCodeDataBase;
 
 /**
  * Data for creating a new 'customCode' type change.
  */
-export type ExperienceChangeCustomCodeDataAdd = ExperienceChangeIdReadOnly & ExperienceChangeCustomCodeDataBase & {
+export type ExperienceChangeCustomCodeDataAdd = ExperienceChangeIdReadOnly &
+  ExperienceChangeCustomCodeDataBase & {
     data: unknown;
-};
+  };
 
 /**
  * Data for updating a 'customCode' type change when its ID is managed externally.
  */
-export type ExperienceChangeCustomCodeDataUpdateNoId = ExperienceChangeCustomCodeDataBase & {
+export type ExperienceChangeCustomCodeDataUpdateNoId =
+  ExperienceChangeCustomCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating an existing 'customCode' type change, identified by its `id`.
  */
-export type ExperienceChangeCustomCodeDataUpdate = ExperienceChangeId & ExperienceChangeCustomCodeDataBase & {
+export type ExperienceChangeCustomCodeDataUpdate = ExperienceChangeId &
+  ExperienceChangeCustomCodeDataBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Defines a change for a Full Stack experiment that involves enabling or configuring a specific 'Feature' and its variables for this variation.
  */
 export type ExperienceChangeFullStackFeatureBase = ExperienceChangeBase & {
-    type?: 'fullStackFeature';
+  type?: 'fullStackFeature';
+  /**
+   * Describes structure for "fullStackFeature" type of experience change
+   */
+  data?: {
     /**
-     * Describes structure for "fullStackFeature" type of experience change
+     * The **id** of the feature connected to this change
      */
-    data?: {
-        /**
-         * The **id** of the feature connected to this change
-         */
-        feature_id?: number;
-        /**
-         * A key-value object defined by user which describes the variables values. Where the key is variable name defined in connected feature and value is a variable's value with corresponding type
-         */
-        variables_data?: {
-            [key: string]: unknown;
-        };
+    feature_id?: number;
+    /**
+     * A key-value object defined by user which describes the variables values. Where the key is variable name defined in connected feature and value is a variable's value with corresponding type
+     */
+    variables_data?: {
+      [key: string]: unknown;
     };
+  };
 };
 
 export enum type9 {
-    FULL_STACK_FEATURE = 'fullStackFeature'
+  FULL_STACK_FEATURE = 'fullStackFeature'
 }
 
 /**
  * Represents a 'fullStackFeature' type change, including its system-assigned ID.
  */
-export type ExperienceChangeFullStackFeature = ExperienceChangeIdReadOnly & ExperienceChangeFullStackFeatureBase & {
+export type ExperienceChangeFullStackFeature = ExperienceChangeIdReadOnly &
+  ExperienceChangeFullStackFeatureBase & {
     concurrency_key?: ConcurrencyKey;
-};
+  };
 
 /**
  * Describes structure for "fullStackFeature" type of experience change
  */
-export type ExperienceChangeFullStackFeatureServing = ExperienceChangeIdReadOnly & ExperienceChangeFullStackFeatureBase;
+export type ExperienceChangeFullStackFeatureServing =
+  ExperienceChangeIdReadOnly & ExperienceChangeFullStackFeatureBase;
 
 /**
  * Data for creating a new 'fullStackFeature' type change.
  */
-export type ExperienceChangeFullStackFeatureAdd = ExperienceChangeIdReadOnly & ExperienceChangeFullStackFeatureBase & {
+export type ExperienceChangeFullStackFeatureAdd = ExperienceChangeIdReadOnly &
+  ExperienceChangeFullStackFeatureBase & {
     data: unknown;
-};
+  };
 
 /**
  * Data for updating an existing 'fullStackFeature' type change, identified by its `id`.
  */
-export type ExperienceChangeFullStackFeatureUpdate = ExperienceChangeId & ExperienceChangeFullStackFeatureBase & {
+export type ExperienceChangeFullStackFeatureUpdate = ExperienceChangeId &
+  ExperienceChangeFullStackFeatureBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 /**
  * Data for updating a 'fullStackFeature' type change when its ID is managed externally.
  */
-export type ExperienceChangeFullStackFeatureUpdateNoId = ExperienceChangeFullStackFeatureBase & {
+export type ExperienceChangeFullStackFeatureUpdateNoId =
+  ExperienceChangeFullStackFeatureBase & {
     concurrency_key?: ConcurrencyKey;
-} & unknown;
+  } & unknown;
 
 export type UpdateExperienceChangeRequestData = ExperienceChangeAdd;
 
@@ -1492,42 +1650,42 @@ export type UpdateExperienceChangeRequestData = ExperienceChangeAdd;
  *
  */
 export enum IntegrationProvider {
-    BAIDU = 'baidu',
-    CLICKTALE = 'clicktale',
-    CLICKY = 'clicky',
-    CNZZ = 'cnzz',
-    CRAZYEGG = 'crazyegg',
-    ECONDA = 'econda',
-    EULERIAN = 'eulerian',
-    GOOGLE_ANALYTICS = 'google_analytics',
-    GOSQUARED = 'gosquared',
-    HEAPANALYTICS = 'heapanalytics',
-    HOTJAR = 'hotjar',
-    MICROSOFT_CLARITY = 'microsoft_clarity',
-    MIXPANEL = 'mixpanel',
-    MOUSEFLOW = 'mouseflow',
-    PIWIK = 'piwik',
-    SEGMENTIO = 'segmentio',
-    SITECATALYST = 'sitecatalyst',
-    WOOPRA = 'woopra',
-    YSANCE = 'ysance'
+  BAIDU = 'baidu',
+  CLICKTALE = 'clicktale',
+  CLICKY = 'clicky',
+  CNZZ = 'cnzz',
+  CRAZYEGG = 'crazyegg',
+  ECONDA = 'econda',
+  EULERIAN = 'eulerian',
+  GOOGLE_ANALYTICS = 'google_analytics',
+  GOSQUARED = 'gosquared',
+  HEAPANALYTICS = 'heapanalytics',
+  HOTJAR = 'hotjar',
+  MICROSOFT_CLARITY = 'microsoft_clarity',
+  MIXPANEL = 'mixpanel',
+  MOUSEFLOW = 'mouseflow',
+  PIWIK = 'piwik',
+  SEGMENTIO = 'segmentio',
+  SITECATALYST = 'sitecatalyst',
+  WOOPRA = 'woopra',
+  YSANCE = 'ysance'
 }
 
 export type ExperienceIntegrationBase = {
-    provider: IntegrationProvider;
-    /**
-     * If `true`, this integration is active for the experience, and Convert will attempt to send experiment data to the specified provider.
-     * If `false` or omitted when updating, the integration is disabled.
-     *
-     */
-    enabled?: (boolean) | null;
+  provider: IntegrationProvider;
+  /**
+   * If `true`, this integration is active for the experience, and Convert will attempt to send experiment data to the specified provider.
+   * If `false` or omitted when updating, the integration is disabled.
+   *
+   */
+  enabled?: boolean | null;
 };
 
 export type ExperienceIntegrationBaidu = ExperienceIntegrationBase & {
-    /**
-     * Custom dimension where experience data should be sent to.
-     */
-    custom_dimension: string;
+  /**
+   * Custom dimension where experience data should be sent to.
+   */
+  custom_dimension: string;
 };
 
 export type ExperienceIntegrationClicktale = ExperienceIntegrationBase;
@@ -1535,10 +1693,10 @@ export type ExperienceIntegrationClicktale = ExperienceIntegrationBase;
 export type ExperienceIntegrationClicky = ExperienceIntegrationBase;
 
 export type ExperienceIntegrationCnzz = ExperienceIntegrationBase & {
-    /**
-     * Custom dimension where experience data should be sent to.
-     */
-    custom_dimension: string;
+  /**
+   * Custom dimension where experience data should be sent to.
+   */
+  custom_dimension: string;
 };
 
 /**
@@ -1553,25 +1711,31 @@ export type ExperienceIntegrationEconda = ExperienceIntegrationBase;
 
 export type ExperienceIntegrationEulerian = ExperienceIntegrationBase;
 
-export type ExperienceIntegrationGA3 = GA_SettingsBase & ExperienceIntegrationBase & IntegrationGA3 & {
+export type ExperienceIntegrationGA3 = GA_SettingsBase &
+  ExperienceIntegrationBase &
+  IntegrationGA3 & {
     /**
      * Custom dimension where experience data should be sent to.
      */
     custom_dimension?: string;
-};
+  };
 
-export type ExperienceIntegrationGA4Base = GA_SettingsBase & ExperienceIntegrationBase & IntegrationGA4Base;
+export type ExperienceIntegrationGA4Base = GA_SettingsBase &
+  ExperienceIntegrationBase &
+  IntegrationGA4Base;
 
-export type ExperienceIntegrationGA4 = ExperienceIntegrationGA4Base & IntegrationGA4 & {
+export type ExperienceIntegrationGA4 = ExperienceIntegrationGA4Base &
+  IntegrationGA4 & {
     /**
      * List of GA audiences created for each of this experience's variations
      */
     audiences?: {
-        [key: string]: (string);
+      [key: string]: string;
     };
-};
+  };
 
-export type ExperienceIntegrationGoogleAnalytics = ExperienceIntegrationGA3 | ExperienceIntegrationGA4;
+export type ExperienceIntegrationGoogleAnalytics =
+  ExperienceIntegrationGA3 | ExperienceIntegrationGA4;
 
 export type ExperienceIntegrationGosquared = ExperienceIntegrationBase;
 
@@ -1591,412 +1755,440 @@ export type ExperienceIntegrationMixpanel = ExperienceIntegrationBase;
 export type ExperienceIntegrationMouseflow = ExperienceIntegrationBase;
 
 export type ExperienceIntegrationPiwik = ExperienceIntegrationBase & {
-    /**
-     * Custom dimension where experience data should be sent to.
-     */
-    custom_dimension: string;
+  /**
+   * Custom dimension where experience data should be sent to.
+   */
+  custom_dimension: string;
 };
 
 export type ExperienceIntegrationSegmentio = ExperienceIntegrationBase;
 
 export type ExperienceIntegrationSitecatalyst = ExperienceIntegrationBase & {
-    /**
-     * Custom dimension where experience data should be sent to.
-     */
-    evar: string;
+  /**
+   * Custom dimension where experience data should be sent to.
+   */
+  evar: string;
 };
 
 export type ExperienceIntegrationWoopra = ExperienceIntegrationBase;
 
 export type ExperienceIntegrationYsance = ExperienceIntegrationBase & {
-    /**
-     * Custom dimension where experience data should be sent to.
-     */
-    custom_dimension: string;
+  /**
+   * Custom dimension where experience data should be sent to.
+   */
+  custom_dimension: string;
 };
 
 export type ConfigExperience = {
+  /**
+   * Experience ID
+   */
+  id?: string;
+  /**
+   * Experience Name
+   */
+  name?: string;
+  /**
+   * Experience readable key that uniquely identifies this experience
+   */
+  key?: string;
+  /**
+   * List of locations IDs on which this experience is presented. Either this or **site_area** is given but should not be both.
+   */
+  locations?: Array<string> | null;
+  /**
+   * Rules that define where the experience is gonna run. Either this or **locations** is given but should not be both.
+   */
+  site_area?: RuleObject | null;
+  /**
+   * List of audiences IDs to which this experience is presented to
+   */
+  audiences?: Array<string> | null;
+  /**
+   * List of goals IDs to which will be tracked for this experience
+   */
+  goals?: Array<string>;
+  /**
+   * Only for multipage experience type
+   */
+  multipage_pages?: Array<MultipageExperiencePage>;
+  status?: ExperienceStatuses;
+  /**
+   * Global Experience's JavaScript that will run for this experience before its changes are applied
+   *
+   */
+  global_js?: string;
+  /**
+   * Global Experience's StyleSheet that will run for this experience before its changes are applied
+   *
+   */
+  global_css?: string;
+  type?: ExperienceTypes;
+  /**
+   * Experience's version number
+   */
+  version?: number;
+  /**
+   * Experience's variations list
+   */
+  variations?: Array<ExperienceVariationConfig>;
+  /**
+   * List of integrations that this experience's data is sent to
+   */
+  integrations?: Array<
+    | ExperienceIntegrationBaidu
+    | ExperienceIntegrationClicktale
+    | ExperienceIntegrationClicky
+    | ExperienceIntegrationCnzz
+    | ExperienceIntegrationCrazyegg
+    | ExperienceIntegrationEconda
+    | ExperienceIntegrationEulerian
+    | ExperienceIntegrationGAServing
+    | ExperienceIntegrationGosquared
+    | ExperienceIntegrationHeapanalytics
+    | ExperienceIntegrationHotjar
+    | ExperienceIntegrationMixpanel
+    | ExperienceIntegrationMouseflow
+    | ExperienceIntegrationPiwik
+    | ExperienceIntegrationSegmentio
+    | ExperienceIntegrationSitecatalyst
+    | ExperienceIntegrationWoopra
+    | ExperienceIntegrationYsance
+  >;
+  /**
+   * List of environments that this experience is supposed to run on. The full list of available environments is defined at
+   * project level. If this list is empty, the experience will run on all environments.
+   *
+   * @deprecated
+   */
+  environments?: Array<string>;
+  /**
+   * The environment where this experience will run. It has to be one of the environments defined at the project level
+   */
+  environment?: string;
+  /**
+   * Various experience's settings
+   */
+  settings?: {
     /**
-     * Experience ID
-     */
-    id?: string;
-    /**
-     * Experience Name
-     */
-    name?: string;
-    /**
-     * Experience readable key that uniquely identifies this experience
-     */
-    key?: string;
-    /**
-     * List of locations IDs on which this experience is presented. Either this or **site_area** is given but should not be both.
-     */
-    locations?: Array<(string)> | null;
-    /**
-     * Rules that define where the experience is gonna run. Either this or **locations** is given but should not be both.
-     */
-    site_area?: ((RuleObject) | null);
-    /**
-     * List of audiences IDs to which this experience is presented to
-     */
-    audiences?: Array<(string)> | null;
-    /**
-     * List of goals IDs to which will be tracked for this experience
-     */
-    goals?: Array<(string)>;
-    /**
-     * Only for multipage experience type
-     */
-    multipage_pages?: Array<MultipageExperiencePage>;
-    status?: ExperienceStatuses;
-    /**
-     * Global Experience's JavaScript that will run for this experience before its changes are applied
-     *
-     */
-    global_js?: string;
-    /**
-     * Global Experience's StyleSheet that will run for this experience before its changes are applied
-     *
-     */
-    global_css?: string;
-    type?: ExperienceTypes;
-    /**
-     * Experience's version number
-     */
-    version?: number;
-    /**
-     * Experience's variations list
-     */
-    variations?: Array<ExperienceVariationConfig>;
-    /**
-     * List of integrations that this experience's data is sent to
-     */
-    integrations?: Array<(ExperienceIntegrationBaidu | ExperienceIntegrationClicktale | ExperienceIntegrationClicky | ExperienceIntegrationCnzz | ExperienceIntegrationCrazyegg | ExperienceIntegrationEconda | ExperienceIntegrationEulerian | ExperienceIntegrationGAServing | ExperienceIntegrationGosquared | ExperienceIntegrationHeapanalytics | ExperienceIntegrationHotjar | ExperienceIntegrationMixpanel | ExperienceIntegrationMouseflow | ExperienceIntegrationPiwik | ExperienceIntegrationSegmentio | ExperienceIntegrationSitecatalyst | ExperienceIntegrationWoopra | ExperienceIntegrationYsance)>;
-    /**
-     * List of environments that this experience is supposed to run on. The full list of available environments is defined at
-     * project level. If this list is empty, the experience will run on all environments.
-     *
+     * Minimum order value for transactions outliers
      * @deprecated
      */
-    environments?: Array<(string)>;
+    min_order_value?: number;
     /**
-     * The environment where this experience will run. It has to be one of the environments defined at the project level
+     * Maximum order value for transactions outliers
+     * @deprecated
      */
-    environment?: string;
+    max_order_value?: number;
     /**
-     * Various experience's settings
+     * Various settings used by the stats engine to detect outliers
      */
-    settings?: {
-        /**
-         * Minimum order value for transactions outliers
-         * @deprecated
-         */
-        min_order_value?: number;
-        /**
-         * Maximum order value for transactions outliers
-         * @deprecated
-         */
-        max_order_value?: number;
-        /**
-         * Various settings used by the stats engine to detect outliers
-         */
-        outliers?: {
-            /**
-             * Order value outlier settings
-             */
-            order_value?: (NumericOutlier);
-            /**
-             * Products Ordered count outlier settings
-             */
-            products_ordered_count?: (NumericOutlier);
-        };
-        /**
-         * List of placeholders used by this experience (from changes, global_js, and global_css)
-         */
-        placeholders?: Array<(string)>;
-        /**
-         * A couple of settings only applicable to Split URL experiments
-         */
-        split_url_settings?: {
-            /**
-             * Whether regular expressions are supported in original/variation URLs of a split URL experiment or not.
-             *
-             * It only applies to **experience_type** - **split_url**
-             *
-             */
-            split_regex_support?: boolean;
-        };
-        /**
-         * Various settings used for matching the list of Audiences and Locations
-         */
-        matching_options?: {
-            audiences?: GenericListMatchingOptions;
-            locations?: GenericListMatchingOptions;
-        };
+    outliers?: {
+      /**
+       * Order value outlier settings
+       */
+      order_value?: NumericOutlier;
+      /**
+       * Products Ordered count outlier settings
+       */
+      products_ordered_count?: NumericOutlier;
     };
+    /**
+     * List of placeholders used by this experience (from changes, global_js, and global_css)
+     */
+    placeholders?: Array<string>;
+    /**
+     * A couple of settings only applicable to Split URL experiments
+     */
+    split_url_settings?: {
+      /**
+       * Whether regular expressions are supported in original/variation URLs of a split URL experiment or not.
+       *
+       * It only applies to **experience_type** - **split_url**
+       *
+       */
+      split_regex_support?: boolean;
+    };
+    /**
+     * Various settings used for matching the list of Audiences and Locations
+     */
+    matching_options?: {
+      audiences?: GenericListMatchingOptions;
+      locations?: GenericListMatchingOptions;
+    };
+  };
 };
 
 /**
  * Multipage Experience Page object
  */
 export type MultipageExperiencePage = {
-    /**
-     * The ID of the page.
-     */
-    id?: string;
-    /**
-     * Name of the page
-     */
-    name?: string;
-    /**
-     * The url of page to load
-     */
-    url?: string;
+  /**
+   * The ID of the page.
+   */
+  id?: string;
+  /**
+   * Name of the page
+   */
+  name?: string;
+  /**
+   * The url of page to load
+   */
+  url?: string;
 };
 
 /**
  * Variation Object
  */
 export type ExperienceVariationConfig = {
-    /**
-     * Variation ID
-     */
-    id?: string;
-    /**
-     * Variation name
-     */
-    name?: string;
-    /**
-     * Variation Key
-     */
-    key?: string;
-    /**
-     * Percentage of traffic allocation for this variation, as a number from 0 to 10000.
-     * For an experience, the sum of the traffic allocations for all variations cannot be greater than 10000.
-     *
-     */
-    traffic_allocation?: number;
-    status?: VariationStatuses;
-    /**
-     * List of changes that this variation is exposing.
-     */
-    changes?: Array<ExperienceChangeServing>;
+  /**
+   * Variation ID
+   */
+  id?: string;
+  /**
+   * Variation name
+   */
+  name?: string;
+  /**
+   * Variation Key
+   */
+  key?: string;
+  /**
+   * Percentage of traffic allocation for this variation, as a number from 0 to 10000.
+   * For an experience, the sum of the traffic allocations for all variations cannot be greater than 10000.
+   *
+   */
+  traffic_allocation?: number;
+  status?: VariationStatuses;
+  /**
+   * List of changes that this variation is exposing.
+   */
+  changes?: Array<ExperienceChangeServing>;
 };
 
 export enum ExperienceStatuses {
-    DRAFT = 'draft',
-    ACTIVE = 'active',
-    PAUSED = 'paused',
-    COMPLETED = 'completed',
-    SCHEDULED = 'scheduled'
+  DRAFT = 'draft',
+  ACTIVE = 'active',
+  PAUSED = 'paused',
+  COMPLETED = 'completed',
+  SCHEDULED = 'scheduled'
 }
 
 export enum ExperienceTypes {
-    A_B = 'a/b',
-    A_A = 'a/a',
-    MVT = 'mvt',
-    SPLIT_URL = 'split_url',
-    MULTIPAGE = 'multipage',
-    DEPLOY = 'deploy',
-    A_B_FULLSTACK = 'a/b_fullstack',
-    FEATURE_ROLLOUT = 'feature_rollout'
+  A_B = 'a/b',
+  A_A = 'a/a',
+  MVT = 'mvt',
+  SPLIT_URL = 'split_url',
+  MULTIPAGE = 'multipage',
+  DEPLOY = 'deploy',
+  A_B_FULLSTACK = 'a/b_fullstack',
+  FEATURE_ROLLOUT = 'feature_rollout'
 }
 
 /**
  * Variation status
  */
 export enum VariationStatuses {
-    STOPPED = 'stopped',
-    RUNNING = 'running'
+  STOPPED = 'stopped',
+  RUNNING = 'running'
 }
 
-export type ExperienceIntegrationGAServing = ExperienceIntegrationGA3 | ExperienceIntegrationGA4Base;
+export type ExperienceIntegrationGAServing =
+  ExperienceIntegrationGA3 | ExperienceIntegrationGA4Base;
 
 /**
  * Base Feature Object
  */
 export type ConfigFeature = {
-    /**
-     * Feature ID
-     */
-    id?: string;
-    /**
-     * A name given to the feature to identify it easily
-     */
-    name?: string;
-    /**
-     * A unique per project level identifier
-     */
-    key?: string;
-    /**
-     * An array of user-defined variables of a feature.
-     */
-    variables?: Array<FeatureVariableItemData>;
+  /**
+   * Feature ID
+   */
+  id?: string;
+  /**
+   * A name given to the feature to identify it easily
+   */
+  name?: string;
+  /**
+   * A unique per project level identifier
+   */
+  key?: string;
+  /**
+   * An array of user-defined variables of a feature.
+   */
+  variables?: Array<FeatureVariableItemData>;
 };
 
 /**
  * An object which describes the variable of a feature. Where key is variable name and value is one of the possible types [boolean, float, json, integer, string]
  */
 export type FeatureVariableItemData = {
-    /**
-     * A user-defined variable name
-     */
-    key?: string;
-    /**
-     * A variable's type
-     */
-    type?: 'boolean' | 'float' | 'json' | 'integer' | 'string';
+  /**
+   * A user-defined variable name
+   */
+  key?: string;
+  /**
+   * A variable's type
+   */
+  type?: 'boolean' | 'float' | 'json' | 'integer' | 'string';
 };
 
 /**
  * A variable's type
  */
 export enum type10 {
-    BOOLEAN = 'boolean',
-    FLOAT = 'float',
-    JSON = 'json',
-    INTEGER = 'integer',
-    STRING = 'string'
+  BOOLEAN = 'boolean',
+  FLOAT = 'float',
+  JSON = 'json',
+  INTEGER = 'integer',
+  STRING = 'string'
 }
 
 /**
  * Goal item to be tracked  inside a project
  */
 export type ConfigGoalBase = {
-    /**
-     * Goal ID
-     */
-    id?: string;
-    /**
-     * Goal Name.
-     */
-    name?: string;
-    /**
-     * Goal Key
-     */
-    key?: string;
-    /**
-     * List of goal types to be returned
-     */
-    type?: GoalTypes;
-    rules?: ((RuleObject) | null);
+  /**
+   * Goal ID
+   */
+  id?: string;
+  /**
+   * Goal Name.
+   */
+  name?: string;
+  /**
+   * Goal Key
+   */
+  key?: string;
+  /**
+   * List of goal types to be returned
+   */
+  type?: GoalTypes;
+  rules?: RuleObject | null;
 };
 
-export type ConfigGoal = DomInteractionGoal | ScrollPercentageGoal | RevenueGoal | NoSettingsGoal | GaGoal | SubmitsFormGoal | ClicksLinkGoal | ClicksElementGoal;
+export type ConfigGoal =
+  | DomInteractionGoal
+  | ScrollPercentageGoal
+  | RevenueGoal
+  | NoSettingsGoal
+  | GaGoal
+  | SubmitsFormGoal
+  | ClicksLinkGoal
+  | ClicksElementGoal;
 
 export type DomInteractionGoal = ConfigGoalBase & {
-    type?: GoalTypes.DOM_INTERACTION;
-    settings?: DomInteractionGoalSettings;
+  type?: GoalTypes.DOM_INTERACTION;
+  settings?: DomInteractionGoalSettings;
 };
 
 export enum type11 {
-    DOM_INTERACTION = 'dom_interaction'
+  DOM_INTERACTION = 'dom_interaction'
 }
 
 export type ScrollPercentageGoal = ConfigGoalBase & {
-    type?: GoalTypes.SCROLL_PERCENTAGE;
-    settings?: ScrollPercentageGoalSettings;
+  type?: GoalTypes.SCROLL_PERCENTAGE;
+  settings?: ScrollPercentageGoalSettings;
 };
 
 export enum type12 {
-    SCROLL_PERCENTAGE = 'scroll_percentage'
+  SCROLL_PERCENTAGE = 'scroll_percentage'
 }
 
 export type RevenueGoal = ConfigGoalBase & {
-    type?: GoalTypes.REVENUE;
-    settings?: RevenueGoalSettings;
+  type?: GoalTypes.REVENUE;
+  settings?: RevenueGoalSettings;
 };
 
 export enum type13 {
-    REVENUE = 'revenue'
+  REVENUE = 'revenue'
 }
 
 export type NoSettingsGoal = ConfigGoalBase & {
-    type?: GoalTypes.ADVANCED | 'visits_page' | GoalTypes.CODE_TRIGGER;
+  type?: GoalTypes.ADVANCED | 'visits_page' | GoalTypes.CODE_TRIGGER;
 };
 
 export enum type14 {
-    ADVANCED = 'advanced',
-    VISITS_PAGE = 'visits_page',
-    CODE_TRIGGER = 'code_trigger'
+  ADVANCED = 'advanced',
+  VISITS_PAGE = 'visits_page',
+  CODE_TRIGGER = 'code_trigger'
 }
 
 export type GaGoal = ConfigGoalBase & {
-    type?: 'ga_import';
-    settings?: GaGoalSettings;
+  type?: 'ga_import';
+  settings?: GaGoalSettings;
 };
 
 export enum type15 {
-    GA_IMPORT = 'ga_import'
+  GA_IMPORT = 'ga_import'
 }
 
 export type SubmitsFormGoal = ConfigGoalBase & {
-    type?: 'submits_form';
-    settings?: SubmitsFormGoalSettings;
+  type?: 'submits_form';
+  settings?: SubmitsFormGoalSettings;
 };
 
 export enum type16 {
-    SUBMITS_FORM = 'submits_form'
+  SUBMITS_FORM = 'submits_form'
 }
 
 export type ClicksLinkGoal = ConfigGoalBase & {
-    type?: 'clicks_link';
-    settings?: ClicksLinkGoalSettings;
+  type?: 'clicks_link';
+  settings?: ClicksLinkGoalSettings;
 };
 
 export enum type17 {
-    CLICKS_LINK = 'clicks_link'
+  CLICKS_LINK = 'clicks_link'
 }
 
 export type ClicksElementGoal = ConfigGoalBase & {
-    type?: 'clicks_element';
-    settings?: ClicksElementGoalSettings;
+  type?: 'clicks_element';
+  settings?: ClicksElementGoalSettings;
 };
 
 export enum type18 {
-    CLICKS_ELEMENT = 'clicks_element'
+  CLICKS_ELEMENT = 'clicks_element'
 }
 
 export type DomInteractionGoalSettings = {
+  /**
+   * Array of Events to be tracked by this goal
+   */
+  tracked_items: Array<{
     /**
-     * Array of Events to be tracked by this goal
+     * Css selector that identifies the DOM element(s) on which 'event' is to be monitored in order to fire the goal.
      */
-    tracked_items: Array<{
-        /**
-         * Css selector that identifies the DOM element(s) on which 'event' is to be monitored in order to fire the goal.
-         */
-        selector?: string;
-        /**
-         * The event to monitor in order to fire the goal.
-         */
-        event?: string;
-    }>;
+    selector?: string;
+    /**
+     * The event to monitor in order to fire the goal.
+     */
+    event?: string;
+  }>;
 };
 
 export type ScrollPercentageGoalSettings = {
-    /**
-     * The percentage of scrolling after which the goal will be fired
-     */
-    percentage: number;
+  /**
+   * The percentage of scrolling after which the goal will be fired
+   */
+  percentage: number;
 };
 
 export type GaGoalSettings = {
-    /**
-     * GA4 event name
-     */
-    ga_event?: string;
+  /**
+   * GA4 event name
+   */
+  ga_event?: string;
 };
 
 export type RevenueGoalSettings = {
-    /**
-     * Type of the revenue goal tracking, one of the below.
-     * * "manual" - goal will be triggered through the given revenue tracking code;
-     * An empty **triggering_rule** has to be provided as that takes priority over manual triggering
-     * * "ga" - Convert will attempt to pick revenue from GA revenue tracking code and attach it to this goal,
-     * when on page where this goal is triggered via "triggering_rule"
-     *
-     */
-    triggering_type: 'manual' | 'ga';
+  /**
+   * Type of the revenue goal tracking, one of the below.
+   * * "manual" - goal will be triggered through the given revenue tracking code;
+   * An empty **triggering_rule** has to be provided as that takes priority over manual triggering
+   * * "ga" - Convert will attempt to pick revenue from GA revenue tracking code and attach it to this goal,
+   * when on page where this goal is triggered via "triggering_rule"
+   *
+   */
+  triggering_type: 'manual' | 'ga';
 };
 
 /**
@@ -2008,44 +2200,44 @@ export type RevenueGoalSettings = {
  *
  */
 export enum triggering_type {
-    MANUAL = 'manual',
-    GA = 'ga'
+  MANUAL = 'manual',
+  GA = 'ga'
 }
 
 export type SubmitsFormGoalSettings = {
-    /**
-     * Url representing form's action attribute used to identify forms which will be tracked for submit event.
-     */
-    action: string;
+  /**
+   * Url representing form's action attribute used to identify forms which will be tracked for submit event.
+   */
+  action: string;
 };
 
 export type ClicksLinkGoalSettings = {
-    /**
-     * Url representing link's href attribute used to identify links which will be tracked for click event
-     */
-    href: string;
+  /**
+   * Url representing link's href attribute used to identify links which will be tracked for click event
+   */
+  href: string;
 };
 
 export type ClicksElementGoalSettings = {
-    /**
-     * Css selector that identifies the DOM element(s) on which will track clicks in order to fire the goal.
-     */
-    selector: string;
-    /**
-     * If true, triggers only on pages where the associated experience runs (Experience Location). Does not apply sitewide or to unrelated pages.
-     */
-    only_where_experience_runs?: boolean;
+  /**
+   * Css selector that identifies the DOM element(s) on which will track clicks in order to fire the goal.
+   */
+  selector: string;
+  /**
+   * If true, triggers only on pages where the associated experience runs (Experience Location). Does not apply sitewide or to unrelated pages.
+   */
+  only_where_experience_runs?: boolean;
 };
 
 /**
  * Goals type, one of below.
  */
 export enum GoalTypes {
-    ADVANCED = 'advanced',
-    DOM_INTERACTION = 'dom_interaction',
-    SCROLL_PERCENTAGE = 'scroll_percentage',
-    CODE_TRIGGER = 'code_trigger',
-    REVENUE = 'revenue'
+  ADVANCED = 'advanced',
+  DOM_INTERACTION = 'dom_interaction',
+  SCROLL_PERCENTAGE = 'scroll_percentage',
+  CODE_TRIGGER = 'code_trigger',
+  REVENUE = 'revenue'
 }
 
 /**
@@ -2054,7 +2246,11 @@ export enum GoalTypes {
  * Knowledge Base: "Locations" - "Dynamic Website Triggers".
  *
  */
-export type LocationTrigger = LocationTriggerDomElement | LocationTriggerCallback | LocationTriggerManual | LocationTriggerUponRun;
+export type LocationTrigger =
+  | LocationTriggerDomElement
+  | LocationTriggerCallback
+  | LocationTriggerManual
+  | LocationTriggerUponRun;
 
 /**
  * Specifies the mechanism that activates an experience when its location rules are met:
@@ -2066,30 +2262,30 @@ export type LocationTrigger = LocationTriggerDomElement | LocationTriggerCallbac
  *
  */
 export enum LocationTriggerTypes {
-    UPON_RUN = 'upon_run',
-    MANUAL = 'manual',
-    DOM_ELEMENT = 'dom_element',
-    CALLBACK = 'callback'
+  UPON_RUN = 'upon_run',
+  MANUAL = 'manual',
+  DOM_ELEMENT = 'dom_element',
+  CALLBACK = 'callback'
 }
 
 export type LocationTriggerBase = {
-    type: LocationTriggerTypes;
+  type: LocationTriggerTypes;
 };
 
 export type LocationTriggerUponRun = LocationTriggerBase & {
-    type?: LocationTriggerTypes.UPON_RUN;
+  type?: LocationTriggerTypes.UPON_RUN;
 };
 
 export enum type19 {
-    UPON_RUN = 'upon_run'
+  UPON_RUN = 'upon_run'
 }
 
 export type LocationTriggerManual = LocationTriggerBase & {
-    type?: LocationTriggerTypes.MANUAL;
+  type?: LocationTriggerTypes.MANUAL;
 };
 
 export enum type20 {
-    MANUAL = 'manual'
+  MANUAL = 'manual'
 }
 
 /**
@@ -2101,155 +2297,155 @@ export enum type20 {
  *
  */
 export enum LocationDomTriggerEvents {
-    CLICK = 'click',
-    HOVER = 'hover',
-    IN_VIEW = 'in_view',
-    CHANGE = 'change'
+  CLICK = 'click',
+  HOVER = 'hover',
+  IN_VIEW = 'in_view',
+  CHANGE = 'change'
 }
 
 export type LocationTriggerDomElement = LocationTriggerBase & {
-    type?: LocationTriggerTypes.DOM_ELEMENT;
-    /**
-     * Describes html selector
-     */
-    selector: string;
-    /**
-     * Events for LocationTriggerDomElement
-     */
-    events: Array<LocationDomTriggerEvents>;
+  type?: LocationTriggerTypes.DOM_ELEMENT;
+  /**
+   * Describes html selector
+   */
+  selector: string;
+  /**
+   * Events for LocationTriggerDomElement
+   */
+  events: Array<LocationDomTriggerEvents>;
 };
 
 export enum type21 {
-    DOM_ELEMENT = 'dom_element'
+  DOM_ELEMENT = 'dom_element'
 }
 
 export type LocationTriggerCallback = LocationTriggerBase & {
-    type?: LocationTriggerTypes.CALLBACK;
-    /**
-     * Describes the js callback that will be executed in order to fire the experience.
-     *
-     * It is called with two arguments:
-     * - `activate` - a function that should be called when the experience should be activated
-     * - `options` - an object with the following properties:
-     * - `locationId` - id of the location that is being activated
-     * - `isActive` - boolean flag that indicates if the location is active
-     * Example:
-     * ```
-     * function(activate, options) {
-     * if (options.isActive) {
-     * setTimeout(function() {
-     * * it activates the experiences 1 second after the
-     * location trigger is initialized - at the load of the tracking script *
-     * activate();
-     * }, 1000);
-     * }
-     * }
-     * ```
-     *
-     */
-    js: string;
+  type?: LocationTriggerTypes.CALLBACK;
+  /**
+   * Describes the js callback that will be executed in order to fire the experience.
+   *
+   * It is called with two arguments:
+   * - `activate` - a function that should be called when the experience should be activated
+   * - `options` - an object with the following properties:
+   * - `locationId` - id of the location that is being activated
+   * - `isActive` - boolean flag that indicates if the location is active
+   * Example:
+   * ```
+   * function(activate, options) {
+   * if (options.isActive) {
+   * setTimeout(function() {
+   * * it activates the experiences 1 second after the
+   * location trigger is initialized - at the load of the tracking script *
+   * activate();
+   * }, 1000);
+   * }
+   * }
+   * ```
+   *
+   */
+  js: string;
 };
 
 export enum type22 {
-    CALLBACK = 'callback'
+  CALLBACK = 'callback'
 }
 
 /**
  * Base Location object
  */
 export type ConfigLocation = {
-    /**
-     * Location ID
-     */
-    id?: string;
-    /**
-     * Location unique key
-     */
-    key?: string;
-    /**
-     * Location Name
-     */
-    name?: string;
-    trigger?: LocationTrigger;
-    rules?: ((RuleObject) | null);
+  /**
+   * Location ID
+   */
+  id?: string;
+  /**
+   * Location unique key
+   */
+  key?: string;
+  /**
+   * Location Name
+   */
+  name?: string;
+  trigger?: LocationTrigger;
+  rules?: RuleObject | null;
 };
 
 export type ConfigProjectMinimalSettings = {
-    /**
-     * Whether to include jQuery library or not into the javascript tracking file served by Convert and loaded via the tracking snippet. If jQuery is not included, it has to be loaded on page, before Convert's tracking code
-     */
-    include_jquery?: boolean;
-    /**
-     * Whether to include jQuery library or not into the v1 javascript tracking file served by Convert and loaded via the tracking snippet.
-     */
-    include_jquery_v1?: boolean;
-    /**
-     * Whether to disable the SPA (Single Page Application) related functionalities from the tracking scripts V1. Most websites work fine without disabling SPA functionality regardless of the fact they are Single Page Apps or not. In edge situation, this setting might prove handy
-     */
-    disable_spa_functionality?: boolean;
-    /**
-     * Tracks the project's version, updated with each change done inside the project, which would affect the config of that project. The format is [ISO_datetime]-[incremental_number].
-     *
-     */
-    readonly version?: (string) | null;
-    tracking_script?: TrackingScriptReleaseBase;
+  /**
+   * Whether to include jQuery library or not into the javascript tracking file served by Convert and loaded via the tracking snippet. If jQuery is not included, it has to be loaded on page, before Convert's tracking code
+   */
+  include_jquery?: boolean;
+  /**
+   * Whether to include jQuery library or not into the v1 javascript tracking file served by Convert and loaded via the tracking snippet.
+   */
+  include_jquery_v1?: boolean;
+  /**
+   * Whether to disable the SPA (Single Page Application) related functionalities from the tracking scripts V1. Most websites work fine without disabling SPA functionality regardless of the fact they are Single Page Apps or not. In edge situation, this setting might prove handy
+   */
+  disable_spa_functionality?: boolean;
+  /**
+   * Tracks the project's version, updated with each change done inside the project, which would affect the config of that project. The format is [ISO_datetime]-[incremental_number].
+   *
+   */
+  readonly version?: string | null;
+  tracking_script?: TrackingScriptReleaseBase;
 };
 
 /**
  * Project Object under which experiences would get created
  */
 export type ConfigProject = {
+  /**
+   * Project ID
+   */
+  id?: string;
+  /**
+   * Project Name. If **settings.data_anonymization** is turned on, the name will be generated from **id** field
+   */
+  name?: string;
+  /**
+   * Value which describes project product type
+   */
+  type?: 'fullstack' | 'web';
+  utc_offset?: UTC_Offset;
+  /**
+   * Object representing the custom domain that is used for loading the tracking scripts and
+   * sending tracking requests to Convert servers instead of the standard Convert domain
+   *
+   */
+  custom_domain?: {
     /**
-     * Project ID
+     * Custom domain to be used instead of standard Convert's one
      */
-    id?: string;
+    domain?: string;
     /**
-     * Project Name. If **settings.data_anonymization** is turned on, the name will be generated from **id** field
+     * The version of the custom domain.
      */
-    name?: string;
+    readonly version?: string;
+  } | null;
+  /**
+   * List of domains allowed to be tracked under this project
+   */
+  domains?: Array<{
     /**
-     * Value which describes project product type
+     * Top level domain, used for setting cookies where applicable
      */
-    type?: 'fullstack' | 'web';
-    utc_offset?: UTC_Offset;
+    tld?: string;
     /**
-     * Object representing the custom domain that is used for loading the tracking scripts and
-     * sending tracking requests to Convert servers instead of the standard Convert domain
-     *
+     * List of host names under **tld** which are allowed to be tracked under this project
      */
-    custom_domain?: {
-        /**
-         * Custom domain to be used instead of standard Convert's one
-         */
-        domain?: string;
-        /**
-         * The version of the custom domain.
-         */
-        readonly version?: string;
-    } | null;
-    /**
-     * List of domains allowed to be tracked under this project
-     */
-    domains?: Array<{
-        /**
-         * Top level domain, used for setting cookies where applicable
-         */
-        tld?: string;
-        /**
-         * List of host names under **tld** which are allowed to be tracked under this project
-         */
-        hosts?: unknown;
-    }>;
-    /**
-     * The global javascript code that will be loaded on all pages where
-     * the tracking script is installed, prior to processing any of
-     * experiences, goals, audiences etc. When an environment is specified in the request,
-     * this will be combined with the environment-specific global_js (if any) by appending
-     * the environment's code with a newline character.
-     *
-     */
-    global_javascript?: (string) | null;
-    settings?: ({
+    hosts?: unknown;
+  }>;
+  /**
+   * The global javascript code that will be loaded on all pages where
+   * the tracking script is installed, prior to processing any of
+   * experiences, goals, audiences etc. When an environment is specified in the request,
+   * this will be combined with the environment-specific global_js (if any) by appending
+   * the environment's code with a newline character.
+   *
+   */
+  global_javascript?: string | null;
+  settings?: {
     /**
      * Flag indicating whether decoration of outgoing links (appending tracking cookies inside the link URL in order to
      * make cross domain tracking possible) is done automatically on page
@@ -2281,16 +2477,16 @@ export type ConfigProject = {
      * This holds project wide settings used by integrations
      */
     integrations?: {
-        google_analytics?: GA_Settings;
-        visitor_insights?: {
-            tracking_id?: VisitorInsightsTrackingId;
-        };
-        kissmetrics?: {
-            /**
-             * Flag indicating whether Kissmetrics integration is enabled or not for this project
-             */
-            enabled?: boolean;
-        };
+      google_analytics?: GA_Settings;
+      visitor_insights?: {
+        tracking_id?: VisitorInsightsTrackingId;
+      };
+      kissmetrics?: {
+        /**
+         * Flag indicating whether Kissmetrics integration is enabled or not for this project
+         */
+        enabled?: boolean;
+      };
     };
     /**
      * Minimum order value for transactions outliers
@@ -2306,42 +2502,42 @@ export type ConfigProject = {
      * Various settings used by the stats engine to detect outliers
      */
     outliers?: {
-        /**
-         * Order value outlier settings
-         */
-        order_value?: (NumericOutlier);
-        /**
-         * Products Ordered count outlier settings
-         */
-        products_ordered_count?: (NumericOutlier);
+      /**
+       * Order value outlier settings
+       */
+      order_value?: NumericOutlier;
+      /**
+       * Products Ordered count outlier settings
+       */
+      products_ordered_count?: NumericOutlier;
     };
     /**
      * List of active placeholders which are used in experiences for the project
      */
-    placeholders?: Array<(string)>;
+    placeholders?: Array<string>;
     /**
      * List of placeholders used in project's Global JavaScript (convertPlaceholders.<key>)
      */
-    global_javascript_placeholders?: Array<(string)>;
-} & ConfigProjectMinimalSettings);
+    global_javascript_placeholders?: Array<string>;
+  } & ConfigProjectMinimalSettings;
 };
 
 /**
  * Value which describes project product type
  */
 export enum type23 {
-    FULLSTACK = 'fullstack',
-    WEB = 'web'
+  FULLSTACK = 'fullstack',
+  WEB = 'web'
 }
 
 /**
  * Follow the 'Do not track' browser settings for users in the mentioned area of the world.
  */
 export enum do_not_track {
-    OFF = 'OFF',
-    EU_ONLY = 'EU ONLY',
-    EEA_ONLY = 'EEA ONLY',
-    WORLDWIDE = 'Worldwide'
+  OFF = 'OFF',
+  EU_ONLY = 'EU ONLY',
+  EEA_ONLY = 'EEA ONLY',
+  WORLDWIDE = 'Worldwide'
 }
 
 /**
@@ -2353,24 +2549,24 @@ export enum do_not_track {
  *
  */
 export enum global_privacy_control {
-    OFF = 'OFF',
-    EU_ONLY = 'EU ONLY',
-    EEA_ONLY = 'EEA ONLY',
-    WORLDWIDE = 'Worldwide'
+  OFF = 'OFF',
+  EU_ONLY = 'EU ONLY',
+  EEA_ONLY = 'EEA ONLY',
+  WORLDWIDE = 'Worldwide'
 }
 
 /**
  * Settings to identify which tracking script version will be applied to the project.
  */
 export type TrackingScriptReleaseBase = {
-    /**
-     * Current version of the tracking script bundle
-     */
-    readonly current_version?: string;
-    /**
-     * Latest available version of the tracking script bundle.
-     */
-    readonly latest_version?: (string) | null;
+  /**
+   * Current version of the tracking script bundle
+   */
+  readonly current_version?: string;
+  /**
+   * Latest available version of the tracking script bundle.
+   */
+  readonly latest_version?: string | null;
 } | null;
 
 /**
@@ -2379,28 +2575,29 @@ export type TrackingScriptReleaseBase = {
 export type VisitorInsightsTrackingId = string;
 
 export type VisitorInsightsData = VisitorInsightsBase & {
-    tracking_id?: VisitorInsightsTrackingId;
-    /**
-     * The sampling rate for tracking events.
-     */
-    sampling_rate?: number;
+  tracking_id?: VisitorInsightsTrackingId;
+  /**
+   * The sampling rate for tracking events.
+   */
+  sampling_rate?: number;
 };
 
 export type ProjectGASettingsBase = GA_SettingsBase & {
-    /**
-     * Attempt to pull revenue data from Google Analytics Revenue Tracking code.
-     */
-    auto_revenue_tracking?: boolean;
+  /**
+   * Attempt to pull revenue data from Google Analytics Revenue Tracking code.
+   */
+  auto_revenue_tracking?: boolean;
 };
 
 export type ProjectIntegrationGA3 = ProjectGASettingsBase & IntegrationGA3;
 
-export type ProjectIntegrationGA4 = ProjectGASettingsBase & IntegrationGA4Base & {
+export type ProjectIntegrationGA4 = ProjectGASettingsBase &
+  IntegrationGA4Base & {
     /**
      * Boolean indicating whether to wait for the page view event to complete before sending other events.
      */
     no_wait_pageview?: boolean;
-};
+  };
 
 export type GA_Settings = ProjectIntegrationGA3 | ProjectIntegrationGA4;
 
@@ -2408,125 +2605,133 @@ export type GA_Settings = ProjectIntegrationGA3 | ProjectIntegrationGA4;
  * Base Segment object
  */
 export type ConfigSegment = {
-    /**
-     * Segment ID
-     */
-    id?: string;
-    /**
-     * Segment unique key
-     */
-    key?: string;
-    /**
-     * Segment Name
-     */
-    name?: string;
-    rules?: ((RuleObject) | null);
+  /**
+   * Segment ID
+   */
+  id?: string;
+  /**
+   * Segment unique key
+   */
+  key?: string;
+  /**
+   * Segment Name
+   */
+  name?: string;
+  rules?: RuleObject | null;
 };
 
 /**
  * Tracking Request's data
  */
 export type SendTrackingEventsRequestData = {
+  /**
+   * ID of the account under which the project is setup
+   */
+  accountId?: string;
+  /**
+   * ID of the project under which the tracking occurs
+   */
+  projectId?: string;
+  /**
+   * Flag to determine whether the data is gonna be enriched before the events are stored for reporting.
+   * For example, in case of a conversion event, if this flag is on and bucketing is not provided, the bucketing stored on the backend datastore for the given visitor
+   * ID would be used. Same applies for segments.
+   *
+   * *Note*: this flag is only available for some plans
+   *
+   */
+  enrichData?: boolean;
+  /**
+   * List of visitors tracked. Each visitor can have multiple events.
+   *
+   */
+  visitors?: Array<{
+    segments?: VisitorSegments;
     /**
-     * ID of the account under which the project is setup
+     * Id of the visitor tracked
      */
-    accountId?: string;
+    visitorId?: string;
     /**
-     * ID of the project under which the tracking occurs
+     * List of events fired for the given visitor
      */
-    projectId?: string;
-    /**
-     * Flag to determine whether the data is gonna be enriched before the events are stored for reporting.
-     * For example, in case of a conversion event, if this flag is on and bucketing is not provided, the bucketing stored on the backend datastore for the given visitor
-     * ID would be used. Same applies for segments.
-     *
-     * *Note*: this flag is only available for some plans
-     *
-     */
-    enrichData?: boolean;
-    /**
-     * List of visitors tracked. Each visitor can have multiple events.
-     *
-     */
-    visitors?: Array<{
-        segments?: VisitorSegments;
-        /**
-         * Id of the visitor tracked
-         */
-        visitorId?: string;
-        /**
-         * List of events fired for the given visitor
-         */
-        events?: Array<VisitorTrackingEvents>;
-    }>;
+    events?: Array<VisitorTrackingEvents>;
+  }>;
 };
 
 /**
  * Tracking events related to the same user ID
  */
 export type VisitorTrackingEvents = {
-    /**
-     * Type of the event. It can be a bucketing or a conversion event
-     */
-    eventType?: 'bucketing' | 'conversion';
-    data?: (BucketingEvent | ConversionEvent);
+  /**
+   * Type of the event. It can be a bucketing or a conversion event
+   */
+  eventType?: 'bucketing' | 'conversion';
+  data?: BucketingEvent | ConversionEvent;
 };
 
 /**
  * Type of the event. It can be a bucketing or a conversion event
  */
 export enum eventType {
-    BUCKETING = 'bucketing',
-    CONVERSION = 'conversion'
+  BUCKETING = 'bucketing',
+  CONVERSION = 'conversion'
 }
 
 /**
  * Bucketing event data
  */
 export type BucketingEvent = {
-    /**
-     * Experience ID to which the visitor is bucketed. In case that **enrichData=true** flag is being sent, only unique events are gonna be recorded. Otherwise, it's
-     * up to the client to ensure that duplicates of the same event for the same visitor do not get sent to the tracking endpoint.
-     *
-     */
-    experienceId: string;
-    /**
-     * Variation ID corresponding to the experience identified by experienceID, that is assigned to the visitor.
-     */
-    variationId: string;
+  /**
+   * Experience ID to which the visitor is bucketed. In case that **enrichData=true** flag is being sent, only unique events are gonna be recorded. Otherwise, it's
+   * up to the client to ensure that duplicates of the same event for the same visitor do not get sent to the tracking endpoint.
+   *
+   */
+  experienceId: string;
+  /**
+   * Variation ID corresponding to the experience identified by experienceID, that is assigned to the visitor.
+   */
+  variationId: string;
 };
 
 /**
  * Conversion event data
  */
 export type ConversionEvent = {
+  /**
+   * Id of the conversion goal to be fired
+   */
+  goalId: string;
+  /**
+   * Data connected to this conversion, for non binomial metrics, eg revenue
+   */
+  goalData?: Array<{
     /**
-     * Id of the conversion goal to be fired
+     * Key of the metric
      */
-    goalId: string;
+    key?:
+      | 'amount'
+      | 'productsCount'
+      | 'transactionId'
+      | 'customDimension1'
+      | 'customDimension2'
+      | 'customDimension3'
+      | 'customDimension4'
+      | 'customDimension5';
     /**
-     * Data connected to this conversion, for non binomial metrics, eg revenue
+     * Value of the metric
      */
-    goalData?: Array<{
-        /**
-         * Key of the metric
-         */
-        key?: 'amount' | 'productsCount' | 'transactionId' | 'customDimension1' | 'customDimension2' | 'customDimension3' | 'customDimension4' | 'customDimension5';
-        /**
-         * Value of the metric
-         */
-        value?: (number | string | Array<(string)>);
-    }>;
-    /**
-     * Bucketing data (experiences that this visitor is currently part of) for the visitor. In case that **enrichData=true** flag is being sent and
-     * this attribute is not provided, the bucketing stored on the backend datastore for the given visitor is gonna be used. If both **enrichData=true** and
-     * **bucketingData**, the **bucketingData** is gonna be merged with the stored data inside the backend data source, the request provided data having the
-     * biggest overwriting bucketing for the same experience which might exist on the backend
-     *
-     */
-    bucketingData?: {
-        [key: string]: (string);
-    };
+    value?: number | string | Array<string>;
+  }>;
+  /**
+   * Bucketing data (experiences that this visitor is currently part of) for the visitor. In case that **enrichData=true** flag is being sent and
+   * this attribute is not provided, the bucketing stored on the backend datastore for the given visitor is gonna be used. If both **enrichData=true** and
+   * **bucketingData**, the **bucketingData** is gonna be merged with the stored data inside the backend data source, the request provided data having the
+   * biggest overwriting bucketing for the same experience which might exist on the backend
+   *
+   */
+  bucketingData?: {
+    [key: string]: string;
+  };
 };
 
 /**
@@ -2535,41 +2740,43 @@ export type ConversionEvent = {
  *
  */
 export type VisitorSegments = {
-    /**
-     * Browser used:
-     * IE - Internet Explorer
-     * CH - Chrome
-     * FF - Firefox
-     * OP - Opera
-     * SF - Safari
-     * OTH - Other
-     *
-     */
-    browser?: 'IE' | 'CH' | 'FF' | 'OP' | 'SF' | 'OTH';
-    /**
-     * List of device classes that the visitor device falls into
-     */
-    devices?: Array<('ALLPH' | 'IPH' | 'OTHPH' | 'ALLTAB' | 'IPAD' | 'OTHTAB' | 'DESK' | 'OTHDEV')>;
-    /**
-     * Traffic source
-     */
-    source?: 'campaign' | 'search' | 'referral' | 'direct' | 'ai_tool';
-    /**
-     * Campaign string
-     */
-    campaign?: string;
-    /**
-     * Type of the visitor
-     */
-    visitorType?: 'new' | 'returning';
-    /**
-     * Two ISO country code for visitor's country
-     */
-    country?: string;
-    /**
-     * Custom Segments as defined inside Convert app. This will be the list of segments' IDs
-     */
-    customSegments?: Array<(string)>;
+  /**
+   * Browser used:
+   * IE - Internet Explorer
+   * CH - Chrome
+   * FF - Firefox
+   * OP - Opera
+   * SF - Safari
+   * OTH - Other
+   *
+   */
+  browser?: 'IE' | 'CH' | 'FF' | 'OP' | 'SF' | 'OTH';
+  /**
+   * List of device classes that the visitor device falls into
+   */
+  devices?: Array<
+    'ALLPH' | 'IPH' | 'OTHPH' | 'ALLTAB' | 'IPAD' | 'OTHTAB' | 'DESK' | 'OTHDEV'
+  >;
+  /**
+   * Traffic source
+   */
+  source?: 'campaign' | 'search' | 'referral' | 'direct' | 'ai_tool';
+  /**
+   * Campaign string
+   */
+  campaign?: string;
+  /**
+   * Type of the visitor
+   */
+  visitorType?: 'new' | 'returning';
+  /**
+   * Two ISO country code for visitor's country
+   */
+  country?: string;
+  /**
+   * Custom Segments as defined inside Convert app. This will be the list of segments' IDs
+   */
+  customSegments?: Array<string>;
 };
 
 /**
@@ -2583,296 +2790,296 @@ export type VisitorSegments = {
  *
  */
 export enum browser {
-    IE = 'IE',
-    CH = 'CH',
-    FF = 'FF',
-    OP = 'OP',
-    SF = 'SF',
-    OTH = 'OTH'
+  IE = 'IE',
+  CH = 'CH',
+  FF = 'FF',
+  OP = 'OP',
+  SF = 'SF',
+  OTH = 'OTH'
 }
 
 /**
  * Traffic source
  */
 export enum source {
-    CAMPAIGN = 'campaign',
-    SEARCH = 'search',
-    REFERRAL = 'referral',
-    DIRECT = 'direct',
-    AI_TOOL = 'ai_tool'
+  CAMPAIGN = 'campaign',
+  SEARCH = 'search',
+  REFERRAL = 'referral',
+  DIRECT = 'direct',
+  AI_TOOL = 'ai_tool'
 }
 
 /**
  * Type of the visitor
  */
 export enum visitorType {
-    NEW = 'new',
-    RETURNING = 'returning'
+  NEW = 'new',
+  RETURNING = 'returning'
 }
 
 /**
  * Response containing project's visitor data
  */
 export type VisitorDataResponse = {
-    [key: string]: (string);
+  [key: string]: string;
 };
 
 /**
  * Response containing project's visitor data with default values
  */
 export type VisitorDataDefaultResponse = {
-    [key: string]: (string);
+  [key: string]: string;
 };
 
 /**
  * Response containing project's visitor data
  */
 export type VisitorDataResponseData = {
-    data?: VisitorDataResponse;
-    default?: VisitorDataDefaultResponse;
+  data?: VisitorDataResponse;
+  default?: VisitorDataDefaultResponse;
 };
 
 export type GetProjectConfigData = {
-    /**
-     * ID of the account that owns the retrieved/saved data
-     */
-    accountId: number;
-    /**
-     * Filter experiences based on environment.
-     */
-    environment?: string;
-    /**
-     * ID of the project to be retrieved
-     */
-    projectId: number;
+  /**
+   * ID of the account that owns the retrieved/saved data
+   */
+  accountId: number;
+  /**
+   * Filter experiences based on environment.
+   */
+  environment?: string;
+  /**
+   * ID of the project to be retrieved
+   */
+  projectId: number;
 };
 
-export type GetProjectConfigResponse = (ConfigResponseData);
+export type GetProjectConfigResponse = ConfigResponseData;
 
 export type GetProjectConfigBySdkKeyData = {
-    /**
-     * Filter experiences based on environment.
-     */
-    environment?: string;
-    /**
-     * The SDK key used to retrieve the project's config
-     */
-    sdkKey: string;
+  /**
+   * Filter experiences based on environment.
+   */
+  environment?: string;
+  /**
+   * The SDK key used to retrieve the project's config
+   */
+  sdkKey: string;
 };
 
-export type GetProjectConfigBySdkKeyResponse = (ConfigResponseData);
+export type GetProjectConfigBySdkKeyResponse = ConfigResponseData;
 
 export type GetProjectSettingsData = {
-    /**
-     * ID of the account that owns the retrieved/saved data
-     */
-    accountId: number;
-    /**
-     * ID of the project to be retrieved
-     */
-    projectId: number;
+  /**
+   * ID of the account that owns the retrieved/saved data
+   */
+  accountId: number;
+  /**
+   * ID of the project to be retrieved
+   */
+  projectId: number;
 };
 
-export type GetProjectSettingsResponse = (ConfigMinimalResponseData);
+export type GetProjectSettingsResponse = ConfigMinimalResponseData;
 
 export type GetProjectOptionalSettingsData = {
-    /**
-     * ID of the account that owns the retrieved/saved data
-     */
-    accountId: number;
-    /**
-     * ID of the project to be retrieved
-     */
-    projectId: number;
+  /**
+   * ID of the account that owns the retrieved/saved data
+   */
+  accountId: number;
+  /**
+   * ID of the project to be retrieved
+   */
+  projectId: number;
 };
 
-export type GetProjectOptionalSettingsResponse = (ConfigOptionalResponseData);
+export type GetProjectOptionalSettingsResponse = ConfigOptionalResponseData;
 
 export type SendTrackingEventsSdkKeyData = {
-    /**
-     * A JSON object containing the tracking events sent to the Convert tracking servers.
-     */
-    requestBody: SendTrackingEventsRequestData;
-    /**
-     * The SDK key used to identify the project where that the data belongs to
-     */
-    sdkKey: string;
+  /**
+   * A JSON object containing the tracking events sent to the Convert tracking servers.
+   */
+  requestBody: SendTrackingEventsRequestData;
+  /**
+   * The SDK key used to identify the project where that the data belongs to
+   */
+  sdkKey: string;
 };
 
-export type SendTrackingEventsSdkKeyResponse = (SuccessData);
+export type SendTrackingEventsSdkKeyResponse = SuccessData;
 
 export type SendTrackingEventsData = {
-    /**
-     * ID of the account that owns the given project
-     */
-    accountId: number;
-    /**
-     * ID of the project to which the events belong to
-     */
-    projectId: number;
-    /**
-     * A JSON object containing the tracking events sent to the Convert tracking servers.
-     */
-    requestBody: SendTrackingEventsRequestData;
+  /**
+   * ID of the account that owns the given project
+   */
+  accountId: number;
+  /**
+   * ID of the project to which the events belong to
+   */
+  projectId: number;
+  /**
+   * A JSON object containing the tracking events sent to the Convert tracking servers.
+   */
+  requestBody: SendTrackingEventsRequestData;
 };
 
-export type SendTrackingEventsResponse = (SuccessData);
+export type SendTrackingEventsResponse = SuccessData;
 
 export type GetVisitorDataData = {
-    /**
-     * ID of the account that owns the retrieved/saved data
-     */
-    accountId: number;
-    /**
-     * ID of the project to be retrieved
-     */
-    projectId: number;
-    /**
-     * ID of the visitor to be retrieved
-     */
-    visitorId: string;
+  /**
+   * ID of the account that owns the retrieved/saved data
+   */
+  accountId: number;
+  /**
+   * ID of the project to be retrieved
+   */
+  projectId: number;
+  /**
+   * ID of the visitor to be retrieved
+   */
+  visitorId: string;
 };
 
-export type GetVisitorDataResponse = (VisitorDataResponseData);
+export type GetVisitorDataResponse = VisitorDataResponseData;
 
 export type GetVisitorDataBySdkKeyData = {
-    /**
-     * The SDK key used to retrieve the project's visitor data
-     */
-    sdkKey: string;
-    /**
-     * ID of the visitor to be retrieved
-     */
-    visitorId: string;
+  /**
+   * The SDK key used to retrieve the project's visitor data
+   */
+  sdkKey: string;
+  /**
+   * ID of the visitor to be retrieved
+   */
+  visitorId: string;
 };
 
-export type GetVisitorDataBySdkKeyResponse = (VisitorDataResponseData);
+export type GetVisitorDataBySdkKeyResponse = VisitorDataResponseData;
 
 export type $OpenApiTs = {
-    '/config/{account_id}/{project_id}': {
-        get: {
-            req: GetProjectConfigData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: ConfigResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  '/config/{account_id}/{project_id}': {
+    get: {
+      req: GetProjectConfigData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: ConfigResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/config/{sdk_key}': {
-        get: {
-            req: GetProjectConfigBySdkKeyData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: ConfigResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/config/{sdk_key}': {
+    get: {
+      req: GetProjectConfigBySdkKeyData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: ConfigResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/project-settings/{account_id}/{project_id}': {
-        get: {
-            req: GetProjectSettingsData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: ConfigMinimalResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/project-settings/{account_id}/{project_id}': {
+    get: {
+      req: GetProjectSettingsData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: ConfigMinimalResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/project-optional-settings/{account_id}/{project_id}': {
-        get: {
-            req: GetProjectOptionalSettingsData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: ConfigOptionalResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/project-optional-settings/{account_id}/{project_id}': {
+    get: {
+      req: GetProjectOptionalSettingsData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: ConfigOptionalResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/track/{sdk_key}': {
-        post: {
-            req: SendTrackingEventsSdkKeyData;
-            res: {
-                /**
-                 * A response signaling a generic success
-                 */
-                200: SuccessData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/track/{sdk_key}': {
+    post: {
+      req: SendTrackingEventsSdkKeyData;
+      res: {
+        /**
+         * A response signaling a generic success
+         */
+        200: SuccessData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/track/{account_id}/{project_id}': {
-        post: {
-            req: SendTrackingEventsData;
-            res: {
-                /**
-                 * A response signaling a generic success
-                 */
-                200: SuccessData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/track/{account_id}/{project_id}': {
+    post: {
+      req: SendTrackingEventsData;
+      res: {
+        /**
+         * A response signaling a generic success
+         */
+        200: SuccessData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/visitor-data/{account_id}/{project_id}/{visitor_id}': {
-        get: {
-            req: GetVisitorDataData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: VisitorDataResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/visitor-data/{account_id}/{project_id}/{visitor_id}': {
+    get: {
+      req: GetVisitorDataData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: VisitorDataResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
-    '/visitor-data/{sdk_key}/{visitor_id}': {
-        get: {
-            req: GetVisitorDataBySdkKeyData;
-            res: {
-                /**
-                 * Object consumed by SDKs
-                 *
-                 */
-                200: VisitorDataResponseData;
-                /**
-                 * A response signaling an error
-                 */
-                default: ErrorData;
-            };
-        };
+  };
+  '/visitor-data/{sdk_key}/{visitor_id}': {
+    get: {
+      req: GetVisitorDataBySdkKeyData;
+      res: {
+        /**
+         * Object consumed by SDKs
+         *
+         */
+        200: VisitorDataResponseData;
+        /**
+         * A response signaling an error
+         */
+        default: ErrorData;
+      };
     };
+  };
 };
