@@ -4,7 +4,7 @@ import {expect} from 'chai';
 import http from 'http';
 import {ApiManager as am} from '../src/api-manager';
 import {Config as ConfigType} from '@convertcom/js-sdk-types';
-import {LogManagerInterface} from '@convertcom/js-sdk-logger';
+import {makeSpyLogger} from './helpers/spy-logger';
 
 // Dedicated port for this file so it never races with the other
 // api-manager test files' own server lifecycles (8090, 8092, 8093 are used).
@@ -47,31 +47,6 @@ function makeConfig(overrides: Record<string, any> = {}): ConfigType {
     },
     ...overrides
   } as unknown as ConfigType;
-}
-
-type LoggedCall = {method: string; args: any[]};
-
-/**
- * A fake LogManager recording every call made to it.
- */
-function makeSpyLogger(): LogManagerInterface & {calls: LoggedCall[]} {
-  const calls: LoggedCall[] = [];
-  const record = (method: string) => {
-    return (...args: any[]) => {
-      calls.push({method, args});
-    };
-  };
-  return {
-    log: record('log'),
-    trace: record('trace'),
-    debug: record('debug'),
-    info: record('info'),
-    warn: record('warn'),
-    error: record('error'),
-    addClient: record('addClient'),
-    setClientLevel: record('setClientLevel'),
-    calls
-  } as LogManagerInterface & {calls: LoggedCall[]};
 }
 
 type Responder = (
