@@ -16,13 +16,7 @@ import {objectNotEmpty} from './object-utils';
 const CONVERT_AGENT_USER_AGENT = 'ConvertAgent/1.0';
 
 export type HttpMethod =
-  | 'GET'
-  | 'DELETE'
-  | 'HEAD'
-  | 'OPTIONS'
-  | 'POST'
-  | 'PUT'
-  | 'PATCH';
+  'GET' | 'DELETE' | 'HEAD' | 'OPTIONS' | 'POST' | 'PUT' | 'PATCH';
 
 export type HttpResponseType = 'json' | 'arraybuffer' | 'text';
 
@@ -159,10 +153,12 @@ const determineRuntime = (): RuntimeResult => {
   // if node.js builtins are available, we're on nodejs
   try {
     // Gracefully attempt to NodeJS builtins, to prevent throwing exceptions in browsers
+    /* eslint-disable @typescript-eslint/no-require-imports */
     const url = require('url') as typeof import('url');
     const http = require('http') as typeof import('http');
     const https = require('https') as typeof import('https');
     const queryString = require('querystring') as typeof import('querystring');
+    /* eslint-enable @typescript-eslint/no-require-imports */
     return {runtime: 'old-nodejs', url, http, https, queryString};
   } catch (err) {
     // not nodejs
@@ -277,38 +273,50 @@ export const HttpClient = {
           }
         } else {
           fetch(url, options)
-            .then(async (res) => {
-              if (res.status === HttpStatusCode.Ok) {
-                const output: HttpResponse = {
-                  status: res.status,
-                  statusText: res.statusText,
-                  headers: res.headers,
-                  data: null
-                };
-                switch (responseType) {
-                  case 'json':
-                    output.data = await res.json();
-                    break;
-                  case 'arraybuffer':
-                    output.data = await res.arrayBuffer();
-                    break;
-                  case 'text':
-                    output.data = res;
-                    break;
-                  default:
-                    reject({
-                      message: ERROR_MESSAGES.UNSUPPORTED_RESPONSE_TYPE
-                    });
-                    return;
+            .then(
+              async (res) => {
+                if (res.status === HttpStatusCode.Ok) {
+                  const output: HttpResponse = {
+                    status: res.status,
+                    statusText: res.statusText,
+                    headers: res.headers,
+                    data: null
+                  };
+                  switch (responseType) {
+                    case 'json':
+                      output.data = await res.json();
+                      break;
+                    case 'arraybuffer':
+                      output.data = await res.arrayBuffer();
+                      break;
+                    case 'text':
+                      output.data = res;
+                      break;
+                    default:
+                      reject({
+                        message: ERROR_MESSAGES.UNSUPPORTED_RESPONSE_TYPE
+                      });
+                      return;
+                  }
+                  resolve(output);
+                } else {
+                  reject({
+                    message: res.statusText,
+                    status: res.status
+                  });
                 }
-                resolve(output);
-              } else {
+              },
+              // Only the fetch call itself rejects here, so a body that fails
+              // to parse is never marked as a network failure.
+              (err) => {
                 reject({
-                  message: res.statusText,
-                  status: res.status
+                  message: err?.message,
+                  status: err?.status,
+                  statusText: err?.statusText,
+                  isNetworkError: true
                 });
               }
-            })
+            )
             .catch((err) => {
               reject({
                 message: err?.message,

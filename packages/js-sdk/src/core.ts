@@ -193,6 +193,8 @@ export class Core implements CoreInterface {
    * @return {Promise<void>}
    */
   private async fetchConfig(): Promise<void> {
+    // A refresh timer pending now must not start a second fetch mid-retry.
+    this.clearRefreshTimer();
     this._promise = this._apiManager.getConfig();
     try {
       const data: ConfigResponseData = await this._promise;
@@ -229,18 +231,24 @@ export class Core implements CoreInterface {
         this._dataManager.data = data;
         this._apiManager.setData(data);
       }
-      // Update data periodically in background
-      if (this._fetchConfigTimerID) {
-        clearTimeout(this._fetchConfigTimerID);
-      }
-      this._fetchConfigTimerID = setTimeout(
-        () => this.fetchConfig(),
-        this._config?.dataRefreshInterval || DEFAULT_DATA_REFRESH_INTERVAL
-      ) as any;
     } catch (error) {
       this._loggerManager?.error?.('Core.fetchConfig()', {
         error: error.message
       });
+    }
+    // Refresh in the background after a failed fetch too, with one pending
+    // timer per instance.
+    this.clearRefreshTimer();
+    this._fetchConfigTimerID = setTimeout(
+      () => this.fetchConfig(),
+      this._config?.dataRefreshInterval || DEFAULT_DATA_REFRESH_INTERVAL
+    ) as any;
+  }
+
+  private clearRefreshTimer(): void {
+    if (this._fetchConfigTimerID) {
+      clearTimeout(this._fetchConfigTimerID);
+      this._fetchConfigTimerID = undefined;
     }
   }
 }

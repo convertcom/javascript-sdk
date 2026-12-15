@@ -36,6 +36,19 @@ const DEFAULT_RELEASE_INTERVAL = 10000;
 const DEFAULT_CONFIG_ENDPOINT = process.env.CONFIG_ENDPOINT;
 const DEFAULT_TRACK_ENDPOINT = process.env.TRACK_ENDPOINT;
 const CONFIG_BY_EXPERIENCE_TTL = 60000;
+// Waits before the 2nd and 3rd attempt of getConfig.
+const CONFIG_RETRY_WAITS_MS = [100, 300];
+
+/**
+ * A rejection is transient when the fetch call itself failed (network marker),
+ * the status is a string (a Node error code), or the status is 500 to 599.
+ */
+const isRetryableRejection = (error: any): boolean => {
+  if (error?.isNetworkError === true) return true;
+  const status = error?.status;
+  if (typeof status === 'string') return true;
+  return typeof status === 'number' && status >= 500 && status <= 599;
+};
 
 /**
  * Process-wide memoization cache for `getConfigByExperience()`, shared by
@@ -322,14 +335,40 @@ export class ApiManager implements ApiManagerInterface {
     if (this._debugToken)
       params.push(`debug_token=${encodeURIComponent(this._debugToken)}`);
     const query = params.length ? `?${params.join('&')}` : '';
-    return new Promise((resolve, reject) => {
-      this.request('get', {
-        base: this._configEndpoint,
-        route: `/config/${this._sdkKey}${query}`
-      })
-        .then(({data}) => resolve(data))
-        .catch(reject);
-    });
+    return this._fetchConfigWithRetry(`/config/${this._sdkKey}${query}`);
+  }
+
+  /**
+   * Fetch the config, retrying a transient failure. Makes at most
+   * `CONFIG_RETRY_WAITS_MS.length + 1` attempts and rejects with the last
+   * rejection. The warn call carries no URL, so the debug token never leaks.
+   * @param {string} route
+   * @return {Promise<ConfigResponseData>}
+   */
+  private async _fetchConfigWithRetry(
+    route: string
+  ): Promise<ConfigResponseData> {
+    const maxAttempts = CONFIG_RETRY_WAITS_MS.length + 1;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const {data} = await this.request('get', {
+          base: this._configEndpoint,
+          route
+        });
+        return data;
+      } catch (error) {
+        if (attempt >= maxAttempts || !isRetryableRejection(error)) {
+          throw error;
+        }
+        const waitMs = CONFIG_RETRY_WAITS_MS[attempt - 1];
+        this._loggerManager?.warn?.('ApiManager.getConfig()', {
+          attempt,
+          maxAttempts,
+          retryInMs: waitMs
+        });
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+    }
   }
 
   /**
