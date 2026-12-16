@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/convertcom/javascript-sdk/compare/js-sdk-utils-v3.0.1...js-sdk-utils-v3.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* retry a failed config fetch and keep refreshing after a failure ([bf1f38f](https://github.com/convertcom/javascript-sdk/commit/bf1f38fee9fd89f2ead44da9f2737a42f9a1476b))
+
 ## [3.0.1](https://github.com/convertcom/javascript-sdk/compare/js-sdk-utils-v3.0.0...js-sdk-utils-v3.0.1) (2026-08-09)
 
 

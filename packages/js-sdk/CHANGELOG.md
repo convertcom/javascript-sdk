@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.3](https://github.com/convertcom/javascript-sdk/compare/js-sdk-v5.0.2...js-sdk-v5.0.3) (2026-12-15)
+
+
+### Bug Fixes
+
+* retry a failed config fetch and keep refreshing after a failure ([bf1f38f](https://github.com/convertcom/javascript-sdk/commit/bf1f38fee9fd89f2ead44da9f2737a42f9a1476b))
+
 ## [5.0.2](https://github.com/convertcom/javascript-sdk/compare/js-sdk-v5.0.1...js-sdk-v5.0.2) (2026-09-17)
 
 
