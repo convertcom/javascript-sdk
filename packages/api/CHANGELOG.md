@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.3](https://github.com/convertcom/javascript-sdk/compare/js-sdk-api-v3.0.2...js-sdk-api-v3.0.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** keep tracking events enqueued during a queue release ([42353f1](https://github.com/convertcom/javascript-sdk/commit/42353f174ea22856810613f3c04c0d087e0aefdc))
+
 ## [3.0.2](https://github.com/convertcom/javascript-sdk/compare/js-sdk-api-v3.0.1...js-sdk-api-v3.0.2) (2026-12-15)
 
 
