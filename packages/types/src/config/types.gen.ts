@@ -11,7 +11,7 @@ export type ConfigAudience = {
     /**
      * Audience unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Audience Name
      */
@@ -93,8 +93,8 @@ export enum sort_direction {
 
 export type OnlyCount = {
     /**
-     * If set to `true` in a list request, the response will only contain the total count of matching items (`extra.pagination.items_count`)
-     * and will not include the actual item data. Useful for quickly getting totals without fetching full datasets.
+     * If set to `true` in a list request, the response is `{"data": <count>}`: `data` is the total number of matching items
+     * (an integer), with no item data and no `extra` object. Useful for quickly getting totals without fetching full datasets.
      *
      */
     onlyCount?: boolean;
@@ -347,6 +347,31 @@ export enum TextMatchRulesTypes {
     VISITOR_ID = 'visitor_id'
 }
 
+/**
+ * Text rule types allowed in permanent and transient audiences, which do not support URL matching (`url`, `url_with_query`, `query_string`).
+ */
+export enum TextMatchRulesTypesNoUrl {
+    CAMPAIGN = 'campaign',
+    KEYWORD = 'keyword',
+    MEDIUM = 'medium',
+    SOURCE_NAME = 'source_name',
+    CITY = 'city',
+    REGION = 'region',
+    BROWSER_VERSION = 'browser_version',
+    USER_AGENT = 'user_agent',
+    PAGE_TAG_PAGE_TYPE = 'page_tag_page_type',
+    PAGE_TAG_CATEGORY_ID = 'page_tag_category_id',
+    PAGE_TAG_CATEGORY_NAME = 'page_tag_category_name',
+    PAGE_TAG_PRODUCT_SKU = 'page_tag_product_sku',
+    PAGE_TAG_PRODUCT_NAME = 'page_tag_product_name',
+    PAGE_TAG_CUSTOMER_ID = 'page_tag_customer_id',
+    PAGE_TAG_CUSTOM_1 = 'page_tag_custom_1',
+    PAGE_TAG_CUSTOM_2 = 'page_tag_custom_2',
+    PAGE_TAG_CUSTOM_3 = 'page_tag_custom_3',
+    PAGE_TAG_CUSTOM_4 = 'page_tag_custom_4',
+    VISITOR_ID = 'visitor_id'
+}
+
 export enum NumericMatchRulesTypes {
     AVG_TIME_PAGE = 'avg_time_page',
     DAYS_SINCE_LAST_VISIT = 'days_since_last_visit',
@@ -409,6 +434,10 @@ export enum SegmentBucketedMatchRulesTypes {
     BUCKETED_INTO_SEGMENT = 'bucketed_into_segment'
 }
 
+export enum ExperienceKeyBucketedMatchRulesTypes {
+    BUCKETED_INTO_EXPERIENCE_KEY = 'bucketed_into_experience_key'
+}
+
 export enum DayOfWeekMatchRulesTypes {
     LOCAL_TIME_DAY_OF_WEEK = 'local_time_day_of_week',
     PROJECT_TIME_DAY_OF_WEEK = 'project_time_day_of_week'
@@ -436,10 +465,17 @@ export enum WeatherConditionMatchRulesTypes {
     WEATHER_CONDITION = 'weather_condition'
 }
 
-export type RulesTypes = TextMatchRulesTypes & NumericMatchRulesTypes & BoolMatchRulesTypes & KeyValueMatchRulesTypes & VisitorDataExistsMatchRulesTypes & CookieMatchRulesTypes & CountryMatchRulesTypes & VisitorTypeMatchRulesTypes & LanguageMatchRulesTypes & GoalTriggeredMatchRulesTypes & SegmentBucketedMatchRulesTypes & DayOfWeekMatchRulesTypes & HourOfDayMatchRulesTypes & MinuteOfHourMatchRulesTypes & BrowserNameMatchRulesTypes & OsMatchRulesTypes & WeatherConditionMatchRulesTypes;
+export type RulesTypes = TextMatchRulesTypes & NumericMatchRulesTypes & BoolMatchRulesTypes & KeyValueMatchRulesTypes & VisitorDataExistsMatchRulesTypes & CookieMatchRulesTypes & CountryMatchRulesTypes & VisitorTypeMatchRulesTypes & LanguageMatchRulesTypes & GoalTriggeredMatchRulesTypes & SegmentBucketedMatchRulesTypes & ExperienceKeyBucketedMatchRulesTypes & DayOfWeekMatchRulesTypes & HourOfDayMatchRulesTypes & MinuteOfHourMatchRulesTypes & BrowserNameMatchRulesTypes & OsMatchRulesTypes & WeatherConditionMatchRulesTypes;
 
 export type GenericTextMatchRule = BaseRuleWithStringValue & {
     rule_type: TextMatchRulesTypes;
+    matching?: (BaseMatch & {
+    match_type?: TextMatchingOptions;
+});
+};
+
+export type GenericTextMatchRuleNoUrl = BaseRuleWithStringValue & {
+    rule_type: TextMatchRulesTypesNoUrl;
     matching?: (BaseMatch & {
     match_type?: TextMatchingOptions;
 });
@@ -554,6 +590,13 @@ export type SegmentBucketedMatchRule = BaseRuleWithSegmentBucketedValue & {
 });
 };
 
+export type ExperienceKeyBucketedMatchRule = BaseRuleWithStringValue & {
+    rule_type: ExperienceKeyBucketedMatchRulesTypes;
+    matching?: (BaseMatch & {
+    match_type?: ChoiceMatchingOptions;
+});
+};
+
 export type ExperienceBucketedMatchRule = BaseRuleWithExperienceBucketedValue & {
     rule_type: string;
     matching?: (BaseMatch & {
@@ -603,11 +646,11 @@ export type WeatherConditionMatchRule = BaseRuleWithWeatherConditionValue & {
 });
 };
 
-export type RuleElementNoUrl = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | CookieMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementNoUrl = GenericTextMatchRuleNoUrl | GenericNumericMatchRule | GenericBoolMatchRule | CookieMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
 
-export type RuleElement = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule;
+export type RuleElement = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule;
 
-export type RuleElementAudience = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementAudience = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
 
 export enum TextMatchingOptions {
     MATCHES = 'matches',
@@ -848,21 +891,25 @@ export type VisitorInsightsBase = {
      * Higher values collect data from a larger share of traffic and consume allocation faster.
      *
      */
-    sampling_rate?: 5 | 10 | 20 | 30 | 40 | 50;
+    sampling_rate?: number;
+    /**
+     * Maximum number of visits per variation used when generating a heatmap for this project.
+     * Applies to newly created heatmaps when an experience is activated.
+     *
+     */
+    heatmap_visits_limit?: 2500 | 5000 | 10000 | 15000;
 };
 
 /**
- * The percentage of visitors included in sampling for Convert Signals session recordings and Heatmaps for this project.
- * Higher values collect data from a larger share of traffic and consume allocation faster.
+ * Maximum number of visits per variation used when generating a heatmap for this project.
+ * Applies to newly created heatmaps when an experience is activated.
  *
  */
-export enum sampling_rate {
-    '_5' = 5,
-    '_10' = 10,
-    '_20' = 20,
-    '_30' = 30,
-    '_40' = 40,
-    '_50' = 50
+export enum heatmap_visits_limit {
+    '_2500' = 2500,
+    '_5000' = 5000,
+    '_10000' = 10000,
+    '_15000' = 15000
 }
 
 /**
@@ -971,6 +1018,11 @@ export type UploadedFileData = {
 export type ConcurrencyKey = (string) | null;
 
 /**
+ * Device fingerprint computed by client-side.
+ */
+export type UserAuthMetaData = string;
+
+/**
  * Response containing project's config data needed in order to serve experiences
  */
 export type ConfigResponseData = {
@@ -1039,6 +1091,7 @@ export type ConfigOptionalResponseData = {
      */
     project_id?: string;
     visitor_insights?: VisitorInsightsData;
+    recordings?: RecordingsBlock;
 };
 
 /**
@@ -1627,7 +1680,7 @@ export type ConfigExperience = {
     /**
      * Experience readable key that uniquely identifies this experience
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * List of locations IDs on which this experience is presented. Either this or **site_area** is given but should not be both.
      */
@@ -1734,6 +1787,22 @@ export type ConfigExperience = {
             locations?: GenericListMatchingOptions;
         };
     };
+    /**
+     * Per-experience Visitor Insights flags for the tracking script.
+     * Present as an object when project visitor_insights.enabled is on (`heatmap_enabled` and
+     * `signals_enabled` default true). Omitted when the project setting is off.
+     *
+     */
+    visitor_insights?: {
+        /**
+         * Whether heatmaps are enabled for this experience.
+         */
+        heatmap_enabled?: boolean;
+        /**
+         * Whether session recordings (Convert Signals™) are enabled for this experience.
+         */
+        signals_enabled?: boolean;
+    } | null;
 };
 
 /**
@@ -1769,7 +1838,7 @@ export type ExperienceVariationConfig = {
     /**
      * Variation Key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Percentage of traffic allocation for this variation, as a number from 0 to 10000.
      * For an experience, the sum of the traffic allocations for all variations cannot be greater than 10000.
@@ -1827,7 +1896,7 @@ export type ConfigFeature = {
     /**
      * A unique per project level identifier
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * An array of user-defined variables of a feature.
      */
@@ -1874,7 +1943,7 @@ export type ConfigGoalBase = {
     /**
      * Goal Key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * List of goal types to be returned
      */
@@ -2165,7 +2234,7 @@ export type ConfigLocation = {
     /**
      * Location unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Location Name
      */
@@ -2391,6 +2460,10 @@ export type ProjectGASettingsBase = GA_SettingsBase & {
      * Attempt to pull revenue data from Google Analytics Revenue Tracking code.
      */
     auto_revenue_tracking?: boolean;
+    /**
+     * When enabled, the experience_impression event is sent only the first time a visitor is exposed to an experience, instead of on every subsequent qualifying page view. Opt-in and disabled by default.
+     */
+    track_first_exposure_only?: boolean;
 };
 
 export type ProjectIntegrationGA3 = ProjectGASettingsBase & IntegrationGA3;
@@ -2405,6 +2478,84 @@ export type ProjectIntegrationGA4 = ProjectGASettingsBase & IntegrationGA4Base &
 export type GA_Settings = ProjectIntegrationGA3 | ProjectIntegrationGA4;
 
 /**
+ * The recordings block of the project optional settings (CAP-1). An absent block, a malformed block and enabled: false each mean no recording (AD-5). kill: true means stop at once, whatever level set it.
+ */
+export type RecordingsBlock = {
+    /**
+     * The semantic version of the recording contract (AD-8). The schema fixes its shape and not its value.
+     */
+    contract_version: string;
+    /**
+     * Whether the project records (CAP-1). The value false means no recording.
+     */
+    enabled: boolean;
+    /**
+     * Stop all recording at once when true, whatever level set it (CAP-1).
+     */
+    kill: boolean;
+    /**
+     * The effective sampling rate in percent. Pacing can make it fractional (AD-31).
+     */
+    sampling_rate: number;
+    masking: RecordingMasking;
+    url_rules: RecordingUrlRules;
+    /**
+     * The minimum recording duration that qualifies a recording, in milliseconds (FR-4).
+     */
+    min_duration_ms: number;
+    /**
+     * Whether the page key keeps the URL hash for hash-routed apps (AD-18).
+     */
+    hash_router: boolean;
+    /**
+     * The collection base URL of the project. It is an https URL whose path ends in /recordings, with no trailing slash, query or fragment (AD-17).
+     */
+    endpoint: string;
+};
+
+/**
+ * One URL rule. It matches the base URL of a page, which has no query string, by a match type and a value.
+ */
+export type UrlRule = {
+    match_type: TextMatchingOptions;
+    /**
+     * The text to match. The 512-character bound is a provisional value until Phase 0a.
+     */
+    value: string;
+};
+
+/**
+ * A list of URL rules. The bound of 50 items is a provisional value until Phase 0a.
+ */
+export type UrlRuleList = Array<UrlRule>;
+
+/**
+ * A list of CSS selectors. The bounds of 50 items and 512 characters are provisional values until Phase 0a.
+ */
+export type CssSelectorList = Array<(string)>;
+
+/**
+ * What the recorder masks, blocks or unmasks (FR-6).
+ */
+export type RecordingMasking = {
+    /**
+     * Masks all text when true.
+     */
+    text: boolean;
+    mask_selectors: CssSelectorList;
+    block_selectors: CssSelectorList;
+    unmask_selectors: CssSelectorList;
+};
+
+/**
+ * The pages that a recording may cover (FR-2). A page view outside the rules is not captured, and recording continues on the next matching page view. A page view is recorded when it matches one include rule. An empty include list means every page. A page view that matches any exclude rule is never recorded, so exclude wins over include.
+ */
+export type RecordingUrlRules = {
+    include: UrlRuleList;
+    exclude: UrlRuleList;
+};
+
+/**
  * Base Segment object
  */
 export type ConfigSegment = {
@@ -2415,7 +2566,7 @@ export type ConfigSegment = {
     /**
      * Segment unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Segment Name
      */
@@ -2451,7 +2602,8 @@ export type SendTrackingEventsRequestData = {
     visitors?: Array<{
         segments?: VisitorSegments;
         /**
-         * Id of the visitor tracked
+         * The ID of the visitor tracked. Only 0-9, a-z, A-Z, ., - and _ are allowed. The tracking server drops a visitor whose ID breaks this rule and still answers 200, so the events never reach reports or Live Logs. Keep the ID to 64 characters or fewer. One longer ID can stop reports from using visitor-level revenue statistics for its whole variation. An ID over 256 characters may not be tracked at all.
+         *
          */
         visitorId?: string;
         /**
@@ -2558,6 +2710,10 @@ export type VisitorSegments = {
      * Campaign string
      */
     campaign?: string;
+    /**
+     * Content string (ad-creative identifier from utm_content)
+     */
+    content?: string;
     /**
      * Type of the visitor
      */
@@ -2728,7 +2884,7 @@ export type GetVisitorDataData = {
      */
     projectId: number;
     /**
-     * ID of the visitor to be retrieved
+     * ID of the visitor to be retrieved. Use the same visitor ID sent to the tracking endpoints. They accept only 0-9, a-z, A-Z, ., - and _. Keep it to 64 characters or fewer.
      */
     visitorId: string;
 };
@@ -2741,7 +2897,7 @@ export type GetVisitorDataBySdkKeyData = {
      */
     sdkKey: string;
     /**
-     * ID of the visitor to be retrieved
+     * ID of the visitor to be retrieved. Use the same visitor ID sent to the tracking endpoints. They accept only 0-9, a-z, A-Z, ., - and _. Keep it to 64 characters or fewer.
      */
     visitorId: string;
 };
