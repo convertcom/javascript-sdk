@@ -11,7 +11,7 @@ export type ConfigAudience = {
     /**
      * Audience unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Audience Name
      */
@@ -93,8 +93,8 @@ export enum sort_direction {
 
 export type OnlyCount = {
     /**
-     * If set to `true` in a list request, the response will only contain the total count of matching items (`extra.pagination.items_count`)
-     * and will not include the actual item data. Useful for quickly getting totals without fetching full datasets.
+     * If set to `true` in a list request, the response is `{"data": <count>}`: `data` is the total number of matching items
+     * (an integer), with no item data and no `extra` object. Useful for quickly getting totals without fetching full datasets.
      *
      */
     onlyCount?: boolean;
@@ -347,6 +347,31 @@ export enum TextMatchRulesTypes {
     VISITOR_ID = 'visitor_id'
 }
 
+/**
+ * Text rule types allowed in permanent and transient audiences, which do not support URL matching (`url`, `url_with_query`, `query_string`).
+ */
+export enum TextMatchRulesTypesNoUrl {
+    CAMPAIGN = 'campaign',
+    KEYWORD = 'keyword',
+    MEDIUM = 'medium',
+    SOURCE_NAME = 'source_name',
+    CITY = 'city',
+    REGION = 'region',
+    BROWSER_VERSION = 'browser_version',
+    USER_AGENT = 'user_agent',
+    PAGE_TAG_PAGE_TYPE = 'page_tag_page_type',
+    PAGE_TAG_CATEGORY_ID = 'page_tag_category_id',
+    PAGE_TAG_CATEGORY_NAME = 'page_tag_category_name',
+    PAGE_TAG_PRODUCT_SKU = 'page_tag_product_sku',
+    PAGE_TAG_PRODUCT_NAME = 'page_tag_product_name',
+    PAGE_TAG_CUSTOMER_ID = 'page_tag_customer_id',
+    PAGE_TAG_CUSTOM_1 = 'page_tag_custom_1',
+    PAGE_TAG_CUSTOM_2 = 'page_tag_custom_2',
+    PAGE_TAG_CUSTOM_3 = 'page_tag_custom_3',
+    PAGE_TAG_CUSTOM_4 = 'page_tag_custom_4',
+    VISITOR_ID = 'visitor_id'
+}
+
 export enum NumericMatchRulesTypes {
     AVG_TIME_PAGE = 'avg_time_page',
     DAYS_SINCE_LAST_VISIT = 'days_since_last_visit',
@@ -409,6 +434,10 @@ export enum SegmentBucketedMatchRulesTypes {
     BUCKETED_INTO_SEGMENT = 'bucketed_into_segment'
 }
 
+export enum ExperienceKeyBucketedMatchRulesTypes {
+    BUCKETED_INTO_EXPERIENCE_KEY = 'bucketed_into_experience_key'
+}
+
 export enum DayOfWeekMatchRulesTypes {
     LOCAL_TIME_DAY_OF_WEEK = 'local_time_day_of_week',
     PROJECT_TIME_DAY_OF_WEEK = 'project_time_day_of_week'
@@ -436,10 +465,17 @@ export enum WeatherConditionMatchRulesTypes {
     WEATHER_CONDITION = 'weather_condition'
 }
 
-export type RulesTypes = TextMatchRulesTypes & NumericMatchRulesTypes & BoolMatchRulesTypes & KeyValueMatchRulesTypes & VisitorDataExistsMatchRulesTypes & CookieMatchRulesTypes & CountryMatchRulesTypes & VisitorTypeMatchRulesTypes & LanguageMatchRulesTypes & GoalTriggeredMatchRulesTypes & SegmentBucketedMatchRulesTypes & DayOfWeekMatchRulesTypes & HourOfDayMatchRulesTypes & MinuteOfHourMatchRulesTypes & BrowserNameMatchRulesTypes & OsMatchRulesTypes & WeatherConditionMatchRulesTypes;
+export type RulesTypes = TextMatchRulesTypes & NumericMatchRulesTypes & BoolMatchRulesTypes & KeyValueMatchRulesTypes & VisitorDataExistsMatchRulesTypes & CookieMatchRulesTypes & CountryMatchRulesTypes & VisitorTypeMatchRulesTypes & LanguageMatchRulesTypes & GoalTriggeredMatchRulesTypes & SegmentBucketedMatchRulesTypes & ExperienceKeyBucketedMatchRulesTypes & DayOfWeekMatchRulesTypes & HourOfDayMatchRulesTypes & MinuteOfHourMatchRulesTypes & BrowserNameMatchRulesTypes & OsMatchRulesTypes & WeatherConditionMatchRulesTypes;
 
 export type GenericTextMatchRule = BaseRuleWithStringValue & {
     rule_type: TextMatchRulesTypes;
+    matching?: (BaseMatch & {
+    match_type?: TextMatchingOptions;
+});
+};
+
+export type GenericTextMatchRuleNoUrl = BaseRuleWithStringValue & {
+    rule_type: TextMatchRulesTypesNoUrl;
     matching?: (BaseMatch & {
     match_type?: TextMatchingOptions;
 });
@@ -554,6 +590,13 @@ export type SegmentBucketedMatchRule = BaseRuleWithSegmentBucketedValue & {
 });
 };
 
+export type ExperienceKeyBucketedMatchRule = BaseRuleWithStringValue & {
+    rule_type: ExperienceKeyBucketedMatchRulesTypes;
+    matching?: (BaseMatch & {
+    match_type?: ChoiceMatchingOptions;
+});
+};
+
 export type ExperienceBucketedMatchRule = BaseRuleWithExperienceBucketedValue & {
     rule_type: string;
     matching?: (BaseMatch & {
@@ -603,11 +646,11 @@ export type WeatherConditionMatchRule = BaseRuleWithWeatherConditionValue & {
 });
 };
 
-export type RuleElementNoUrl = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | CookieMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementNoUrl = GenericTextMatchRuleNoUrl | GenericNumericMatchRule | GenericBoolMatchRule | CookieMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
 
-export type RuleElement = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule;
+export type RuleElement = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule;
 
-export type RuleElementAudience = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
+export type RuleElementAudience = GenericTextMatchRule | GenericNumericMatchRule | GenericBoolMatchRule | GenericTextKeyValueMatchRule | GenericNumericKeyValueMatchRule | GenericBoolKeyValueMatchRule | CookieMatchRule | CountryMatchRule | LanguageMatchRule | GoalTriggeredMatchRule | SegmentBucketedMatchRule | ExperienceKeyBucketedMatchRule | DayOfWeekMatchRule | HourOfDayMatchRule | MinuteOfHourMatchRule | BrowserNameMatchRule | OsMatchRule | WeatherConditionMatchRule | VisitorTypeMatchRule | JsConditionMatchRule | VisitorDataExistsMatchRule;
 
 export enum TextMatchingOptions {
     MATCHES = 'matches',
@@ -848,21 +891,25 @@ export type VisitorInsightsBase = {
      * Higher values collect data from a larger share of traffic and consume allocation faster.
      *
      */
-    sampling_rate?: 5 | 10 | 20 | 30 | 40 | 50;
+    sampling_rate?: number;
+    /**
+     * Maximum number of visits per variation used when generating a heatmap for this project.
+     * Applies to newly created heatmaps when an experience is activated.
+     *
+     */
+    heatmap_visits_limit?: 2500 | 5000 | 10000 | 15000;
 };
 
 /**
- * The percentage of visitors included in sampling for Convert Signals session recordings and Heatmaps for this project.
- * Higher values collect data from a larger share of traffic and consume allocation faster.
+ * Maximum number of visits per variation used when generating a heatmap for this project.
+ * Applies to newly created heatmaps when an experience is activated.
  *
  */
-export enum sampling_rate {
-    '_5' = 5,
-    '_10' = 10,
-    '_20' = 20,
-    '_30' = 30,
-    '_40' = 40,
-    '_50' = 50
+export enum heatmap_visits_limit {
+    '_2500' = 2500,
+    '_5000' = 5000,
+    '_10000' = 10000,
+    '_15000' = 15000
 }
 
 /**
@@ -969,6 +1016,11 @@ export type UploadedFileData = {
  * A server-generated hash that represents the object's state at the time of retrieval. When included in an update request, the operation will only succeed if the object hasn't been modified since this key was obtained. If another update has occurred in the meantime, the request will fail with a conflict error, requiring you to fetch the latest version and retry your update with the new concurrency_key. This implements optimistic concurrency control to prevent lost updates in concurrent scenarios.
  */
 export type ConcurrencyKey = (string) | null;
+
+/**
+ * Device fingerprint computed by client-side.
+ */
+export type UserAuthMetaData = string;
 
 /**
  * Response containing project's config data needed in order to serve experiences
@@ -1627,7 +1679,7 @@ export type ConfigExperience = {
     /**
      * Experience readable key that uniquely identifies this experience
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * List of locations IDs on which this experience is presented. Either this or **site_area** is given but should not be both.
      */
@@ -1734,6 +1786,29 @@ export type ConfigExperience = {
             locations?: GenericListMatchingOptions;
         };
     };
+    /**
+     * Forms attached to this experience. Present only when the experience has at least one served entry,
+     * and omitted when the project turns forms off or its `durable_visitor_id` setting is false.
+     * It is also omitted while the account's `forms_over_quota` is set (CAP-19).
+     *
+     */
+    forms?: Array<ConfigExperienceForm>;
+    /**
+     * Per-experience Visitor Insights flags for the tracking script.
+     * Present as an object when project visitor_insights.enabled is on (`heatmap_enabled` and
+     * `signals_enabled` default true). Omitted when the project setting is off.
+     *
+     */
+    visitor_insights?: {
+        /**
+         * Whether heatmaps are enabled for this experience.
+         */
+        heatmap_enabled?: boolean;
+        /**
+         * Whether session recordings (Convert Signals™) are enabled for this experience.
+         */
+        signals_enabled?: boolean;
+    } | null;
 };
 
 /**
@@ -1769,7 +1844,7 @@ export type ExperienceVariationConfig = {
     /**
      * Variation Key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Percentage of traffic allocation for this variation, as a number from 0 to 10000.
      * For an experience, the sum of the traffic allocations for all variations cannot be greater than 10000.
@@ -1827,7 +1902,7 @@ export type ConfigFeature = {
     /**
      * A unique per project level identifier
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * An array of user-defined variables of a feature.
      */
@@ -1860,6 +1935,268 @@ export enum type10 {
 }
 
 /**
+ * Kind of a form question.
+ * - `single_choice`: the visitor picks one of the `choices`. A choice with `other: true` accepts free text.
+ * - `nps`: an integer from 0 to 10.
+ * - `rating`: an integer from `min` to `max`.
+ * - `open_text`: free text, at most `max_length` characters.
+ *
+ */
+export enum FormQuestionType {
+    SINGLE_CHOICE = 'single_choice',
+    NPS = 'nps',
+    RATING = 'rating',
+    OPEN_TEXT = 'open_text'
+}
+
+/**
+ * One choice of a `single_choice` question.
+ */
+export type FormChoice = {
+    /**
+     * Choice id, unique within the form. Responses record it in `choice_ids`.
+     */
+    id: number;
+    /**
+     * Text shown to the visitor.
+     */
+    label: string;
+    /**
+     * If true, the choice is the "Other" option and accepts free text. A question has at most one.
+     */
+    other?: boolean;
+};
+
+/**
+ * One question of a form. The type-specific fields apply only to their question type:
+ * `choices` to `single_choice`, `min` and `max` to `rating`, `max_length` and `contact_info` to `open_text`.
+ *
+ */
+export type FormQuestion = {
+    /**
+     * Question id, unique inside the form. Responses record it in `question_id`.
+     */
+    id: number;
+    type: FormQuestionType;
+    /**
+     * Question text shown to the visitor.
+     */
+    title: string;
+    /**
+     * If true, the visitor must answer before moving on.
+     */
+    required?: boolean;
+    /**
+     * Choices of a `single_choice` question. At most 20 by default, and at most one carries the `other` flag.
+     */
+    choices?: Array<FormChoice>;
+    /**
+     * Lowest value of a `rating` question. Must be lower than `max`.
+     */
+    min?: number;
+    /**
+     * Highest value of a `rating` question.
+     */
+    max?: number;
+    /**
+     * Longest answer of an `open_text` question, in characters. At most 2000 by default.
+     */
+    max_length?: number;
+    /**
+     * Only for `open_text`. If true, the question collects contact details, and the answer text is stored
+     * without the email and phone redaction that other open-text answers get.
+     *
+     */
+    contact_info?: boolean;
+};
+
+/**
+ * Font of the widget. `inherit` takes the font of the page.
+ */
+export enum FormFontFamily {
+    INHERIT = 'inherit',
+    SYSTEM_UI = 'system-ui',
+    ARIAL = 'Arial',
+    HELVETICA = 'Helvetica',
+    GEORGIA = 'Georgia',
+    TIMES_NEW_ROMAN = 'Times New Roman',
+    VERDANA = 'Verdana',
+    TREBUCHET_MS = 'Trebuchet MS',
+    TAHOMA = 'Tahoma',
+    COURIER_NEW = 'Courier New'
+}
+
+/**
+ * A colour as a six-digit hex value, such as `#1A2B3C`.
+ */
+export type FormColor = string;
+
+/**
+ * Font and colour settings of the widget. The API refuses any other key.
+ */
+export type FormAppearance = {
+    font_family?: FormFontFamily;
+    title_color?: (FormColor & unknown);
+    text_color?: (FormColor & unknown);
+    background_color?: (FormColor & unknown);
+    button_color?: (FormColor & unknown);
+};
+
+/**
+ * When a form may show again to a visitor who saw it. Each setting is a number of minutes, and null means never.
+ * Both properties are required when the object is present.
+ *
+ */
+export type FormRepeat = {
+    /**
+     * Minutes after the visitor reaches the end screen before the form may show again, counted from completion.
+     * Null means the form never shows again after completion.
+     *
+     */
+    after_completion_minutes: (number) | null;
+    /**
+     * Minutes after the visitor closes the form without completing it, or leaves the page with it open,
+     * before the form may show again, counted from the close. Null means the form never shows again after a close.
+     *
+     */
+    after_close_minutes: (number) | null;
+};
+
+/**
+ * The editable content of a form. The write requests accept this shape.
+ */
+export type FormDefinitionContent = {
+    /**
+     * The questions in display order. At most 20 by default.
+     */
+    questions: Array<FormQuestion>;
+    /**
+     * Branching and skip rules between questions.
+     */
+    logic?: {
+        [key: string]: unknown;
+    };
+    appearance?: (FormAppearance & unknown);
+    /**
+     * Rules that decide when the form may show, such as page limits.
+     * The serialized object must not exceed 4096 bytes by default, and the API answers a validation error above it.
+     * The schema cannot express a byte size, so this limit is described here only.
+     *
+     */
+    display_rules?: {
+        [key: string]: unknown;
+    };
+    repeat?: (FormRepeat & unknown);
+};
+
+/**
+ * A form definition as the read endpoints and the serving definition path return it.
+ * A saved version never changes once created.
+ *
+ */
+export type FormDefinition = FormDefinitionContent & {
+    /**
+     * If true, the tracking script sends each answer as given and records which questions were shown.
+     * If false, answers leave as one batch at the end of the form.
+     *
+     */
+    collect_partial: boolean;
+};
+
+/**
+ * When the form shows after the visitor matches the attachment.
+ * - `immediate`: at once.
+ * - `delay`: after `delay_seconds`.
+ * - `exit_intent`: when the visitor moves to leave the page.
+ * - `manual`: only when the page calls the tracking script API.
+ *
+ */
+export enum FormTriggerType {
+    IMMEDIATE = 'immediate',
+    DELAY = 'delay',
+    EXIT_INTENT = 'exit_intent',
+    MANUAL = 'manual'
+}
+
+/**
+ * Display trigger of an attachment.
+ */
+export type FormTrigger = {
+    type: FormTriggerType;
+    /**
+     * Seconds to wait before showing the form. Set only when `type` is `delay`, otherwise null or omitted.
+     */
+    delay_seconds?: (number) | null;
+};
+
+/**
+ * Device class that may see the form.
+ */
+export enum FormDevice {
+    ALL = 'all',
+    DESKTOP = 'desktop',
+    MOBILE = 'mobile',
+    TABLET = 'tablet'
+}
+
+/**
+ * Percentage of eligible visitors who see the form.
+ */
+export type FormSampling = number;
+
+/**
+ * Display priority. When several forms qualify for one visitor, the larger value wins.
+ */
+export type FormPriority = number;
+
+/**
+ * Where the widget sits on the page.
+ */
+export enum FormPosition {
+    BOTTOM_RIGHT = 'bottom_right',
+    BOTTOM_LEFT = 'bottom_left',
+    TOP_RIGHT = 'top_right',
+    TOP_LEFT = 'top_left',
+    CENTER = 'center'
+}
+
+/**
+ * One form attached to an experience. Only enabled attachments of active forms appear.
+ * The tracking script fetches the definition of `form_id` at `version` from the form definition endpoint.
+ *
+ */
+export type ConfigExperienceForm = {
+    /**
+     * Attachment id. It is the sampling key of the visitor.
+     */
+    attachment_id: string;
+    /**
+     * Form id.
+     */
+    form_id: string;
+    /**
+     * Latest version of the form.
+     */
+    version: number;
+    /**
+     * Variation ids of the experience that show the form. Null means all variations.
+     */
+    variation_ids: Array<(string)> | null;
+    trigger: FormTrigger;
+    device: FormDevice;
+    sampling: FormSampling;
+    priority: (FormPriority & unknown);
+    position: FormPosition;
+    repeat: (FormRepeat & unknown);
+    /**
+     * Display rules of the served version. An empty object when the version has none. At most 4096 bytes serialized by default.
+     */
+    display_rules: {
+        [key: string]: unknown;
+    };
+};
+
+/**
  * Goal item to be tracked  inside a project
  */
 export type ConfigGoalBase = {
@@ -1874,7 +2211,7 @@ export type ConfigGoalBase = {
     /**
      * Goal Key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * List of goal types to be returned
      */
@@ -2165,7 +2502,7 @@ export type ConfigLocation = {
     /**
      * Location unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Location Name
      */
@@ -2391,6 +2728,10 @@ export type ProjectGASettingsBase = GA_SettingsBase & {
      * Attempt to pull revenue data from Google Analytics Revenue Tracking code.
      */
     auto_revenue_tracking?: boolean;
+    /**
+     * When enabled, the experience_impression event is sent only the first time a visitor is exposed to an experience, instead of on every subsequent qualifying page view. Opt-in and disabled by default.
+     */
+    track_first_exposure_only?: boolean;
 };
 
 export type ProjectIntegrationGA3 = ProjectGASettingsBase & IntegrationGA3;
@@ -2415,7 +2756,7 @@ export type ConfigSegment = {
     /**
      * Segment unique key
      */
-    key?: string;
+    key?: (string) | null;
     /**
      * Segment Name
      */
@@ -2451,7 +2792,8 @@ export type SendTrackingEventsRequestData = {
     visitors?: Array<{
         segments?: VisitorSegments;
         /**
-         * Id of the visitor tracked
+         * The ID of the visitor tracked. Only 0-9, a-z, A-Z, ., - and _ are allowed. The tracking server drops a visitor whose ID breaks this rule and still answers 200, so the events never reach reports or Live Logs. Keep the ID to 64 characters or fewer. One longer ID can stop reports from using visitor-level revenue statistics for its whole variation. An ID over 256 characters may not be tracked at all.
+         *
          */
         visitorId?: string;
         /**
@@ -2558,6 +2900,10 @@ export type VisitorSegments = {
      * Campaign string
      */
     campaign?: string;
+    /**
+     * Content string (ad-creative identifier from utm_content)
+     */
+    content?: string;
     /**
      * Type of the visitor
      */
@@ -2728,7 +3074,7 @@ export type GetVisitorDataData = {
      */
     projectId: number;
     /**
-     * ID of the visitor to be retrieved
+     * ID of the visitor to be retrieved. Use the same visitor ID sent to the tracking endpoints. They accept only 0-9, a-z, A-Z, ., - and _. Keep it to 64 characters or fewer.
      */
     visitorId: string;
 };
@@ -2741,12 +3087,33 @@ export type GetVisitorDataBySdkKeyData = {
      */
     sdkKey: string;
     /**
-     * ID of the visitor to be retrieved
+     * ID of the visitor to be retrieved. Use the same visitor ID sent to the tracking endpoints. They accept only 0-9, a-z, A-Z, ., - and _. Keep it to 64 characters or fewer.
      */
     visitorId: string;
 };
 
 export type GetVisitorDataBySdkKeyResponse = (VisitorDataResponseData);
+
+export type GetFormDefinitionData = {
+    /**
+     * ID of the account that owns the form
+     */
+    accountId: number;
+    /**
+     * ID of the form
+     */
+    formId: number;
+    /**
+     * ID of the project that owns the form
+     */
+    projectId: number;
+    /**
+     * Version number of the form, counted from 1
+     */
+    version: number;
+};
+
+export type GetFormDefinitionResponse = (FormDefinition);
 
 export type $OpenApiTs = {
     '/config/{account_id}/{project_id}': {
@@ -2868,6 +3235,25 @@ export type $OpenApiTs = {
                  *
                  */
                 200: VisitorDataResponseData;
+                /**
+                 * A response signaling an error
+                 */
+                default: ErrorData;
+            };
+        };
+    };
+    '/form/{account_id}/{project_id}/{form_id}/{version}': {
+        get: {
+            req: GetFormDefinitionData;
+            res: {
+                /**
+                 * A saved form definition. It is immutable, so the cache keeps it for a year.
+                 */
+                200: FormDefinition;
+                /**
+                 * A response signaling an error
+                 */
+                404: ErrorData;
                 /**
                  * A response signaling an error
                  */
